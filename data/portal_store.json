@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "id": "user_1050",
+      "idClienteIxc": "1050",
+      "cpfNormalized": "12345678900",
+      "cpfMasked": "***.***.789-00",
+      "cpfUltimos4": "8900",
+      "passwordHash": "$2b$10$gmoeBi8LdKfnuNrPOl4RVOkpu7jtlkZWg5ZF4oArrABsmYwJVP.36",
+      "status": "ACTIVE",
+      "email": "lucas.almeida@exemplo.com",
+      "telefone": "(81) 99876-5432",
+      "nome": "Lucas Silva de Almeida",
+      "createdAt": "2026-08-20T18:10:36.929Z",
+      "ultimoLoginEm": "2026-08-20T18:33:37.003Z"
+    },
+    {
+      "id": "user_6593_1787251154563",
+      "idClienteIxc": "6593",
+      "cpfNormalized": "11101810432",
+      "cpfMasked": "***.***.104-32",
+      "cpfUltimos4": "0432",
+      "status": "ACTIVE",
+      "email": "",
+      "telefone": "(81) 98245-2914",
+      "nome": "MARIA ROSENILDA DA SILVA",
+      "createdAt": "2026-08-20T18:39:14.563Z",
+      "ultimoLoginEm": "2026-08-20T18:50:19.580Z"
+    },
+    {
+      "id": "user_5789_1787251175076",
+      "idClienteIxc": "5789",
+      "cpfNormalized": "12022816480",
+      "cpfMasked": "***.***.164-80",
+      "cpfUltimos4": "6480",
+      "status": "ACTIVE",
+      "email": "almeidaestudios@outlook.com",
+      "telefone": "(81) 92000-0221",
+      "nome": "GUSTAVO DE ALMEIDA GAMA ( O REI DELAS)",
+      "createdAt": "2026-08-20T18:39:35.076Z",
+      "ultimoLoginEm": "2026-08-20T18:54:49.304Z"
+    }
+  ],
+  "verificationCodes": {},
+  "unblockHistory": []
+}

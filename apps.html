@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objetivo Play - Apps Inclusos | Objetivo Fibra</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .bg-gradient-custom {
+            background-image: linear-gradient(120deg, #EA580C, #F97316, #FB923C);
+        }
+        .app-card {
+            transition: all 0.3s ease;
+        }
+        .app-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-gradient-custom text-white py-4 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold">
+                    <a href="index.html">
+                        <img src="imagens/Objetivo-Logo.png" alt="Logo da Objetivo Fibra" class="h-9 w-auto">
+                    </a>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium uppercase">
+                    <a href="index.html" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Início</a>
+                    <a href="index.html#planos" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Planos</a>
+                    <a href="apps.html" class="text-orange-200 font-bold">Objetivo Play</a>
+                    <a href="personalize.html" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Personalize</a>
+                    <a href="index.html#contato" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Contato</a>
+                </nav>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="tel:+5581998246777" class="flex items-center space-x-2 text-sm transition-transform duration-300 hover:scale-105">
+                        <div class="border-2 border-white rounded-full p-2 w-9 h-9 flex items-center justify-center">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="font-light text-xs uppercase">Ligue agora</span>
+                            <span class="block font-bold">(81) 9 9824-6777</span>
+                        </div>
+                    </a>
+                    <a href="portal.html" class="flex items-center space-x-2 border-2 border-white rounded-full px-4 py-2 text-sm font-bold uppercase hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                        <i class="fa-solid fa-user mr-2"></i>
+                        <span>Área do Cliente</span>
+                    </a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menu Mobile -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white/10 backdrop-blur-md rounded-lg mt-4 p-4">
+                <nav class="flex flex-col space-y-4 text-center">
+                    <a href="index.html" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Início</a>
+                    <a href="index.html#planos" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Planos</a>
+                    <a href="apps.html" class="text-orange-200 font-bold py-2 bg-white/10 rounded-lg">Objetivo Play</a>
+                    <a href="personalize.html" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Personalize</a>
+                    <a href="index.html#contato" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Contato</a>
+                    <a href="portal.html" class="bg-white/20 text-white font-bold py-2 rounded-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user"></i>
+                        Área do Cliente
+                    </a>
+                    <hr class="border-white/20">
+                    <a href="tel:+5581998246777" class="text-white font-bold py-2 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        (81) 9 9824-6777
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-custom text-white py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl lg:text-6xl font-extrabold mb-6">Objetivo Play</h1>
+            <p class="text-xl lg:text-2xl text-orange-100 max-w-3xl mx-auto">
+                Aplicativos exclusivos inclusos no seu plano de internet. Entretenimento, educação, segurança e muito mais!
+            </p>
+        </div>
+    </section>
+
+    <!-- Objetivo Play Premium -->
+    <section class="bg-white text-gray-800 py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-3 bg-gradient-to-r from-orange-500 to-red-600 text-white px-6 py-3 rounded-full mb-4">
+                    <i class="fa-solid fa-crown text-2xl"></i>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold">Objetivo Play Premium</h2>
+                </div>
+                <p class="mt-4 text-lg text-gray-600">Aplicativos exclusivos para você aproveitar ao máximo sua conexão</p>
+                <div class="mt-4 mx-auto h-1 w-48 bg-gradient-to-r from-orange-500 to-red-600"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Disney+ -->
+                <div class="app-card bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('disney')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objprm/Playpremium_0005_Disney+.png" alt="Disney+" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Disney+</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$30</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$46,90/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HBO Max -->
+                <div class="app-card bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('hbo')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objprm/Playpremium_0004_HBO.png" alt="HBO Max" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">HBO Max</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$30</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$39,90/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queima Diária -->
+                <div class="app-card bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('queima')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objprm/Playpremium_0003_QueimaDiaria.png" alt="Queima Diária" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Queima Diária</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$30</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$39,90/ano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kaspersky Premium -->
+                <div class="app-card bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('kaspersky')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objprm/Playpremium_0002_kaspersky.png" alt="Kaspersky" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Kaspersky</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$30</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$197,90/ano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zen -->
+                <div class="app-card bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('zen')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objprm/Playpremium_0001_Zen.png" alt="Zen" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Zen</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$30</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$129,87/ano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMART Content -->
+                <div class="app-card bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('smart')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objprm/Playpremium_0000_SMARTcontent.png" alt="SMART Content" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">SMART Content</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$30</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$99,00/ano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roteador Mesh -->
+                <div class="app-card bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('roteador')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/Roteador.png" alt="Roteador Mesh" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Roteador Mesh</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$30</p>
+                            <p class="text-gray-400 text-xs">Aluguel mensal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivo Play Standard -->
+    <section class="bg-gray-50 text-gray-800 py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-3 bg-gradient-to-r from-orange-500 to-red-600 text-white px-6 py-3 rounded-full mb-4">
+                    <i class="fa-solid fa-star text-2xl"></i>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold">Objetivo Play Standard</h2>
+                </div>
+                <p class="mt-4 text-lg text-gray-600">Diversos aplicativos inclusos no seu plano</p>
+                <div class="mt-4 mx-auto h-1 w-48 bg-gradient-to-r from-orange-500 to-red-600"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Deezer -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('deezer')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0015_Deezer.png" alt="Deezer" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Deezer</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$24,90/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ExitLag -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('exitlag')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0014_Exitlag.png" alt="ExitLag" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">ExitLag</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$25,52/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Comics -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('socialcomics')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0013_SocialComics.png" alt="Social Comics" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Social Comics</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$15,00/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playkids -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('playkids')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0012_Playkids.png" alt="Playkids" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Playkids</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$29,90/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skylight -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('skylight')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0011_Skylight.png" alt="Skylight" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Skylight</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$14,99/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kaspersky Básico -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('kasperskybasic')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0010_Kasperslybasico.png" alt="Kaspersky Básico" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Kaspersky Básico</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$43,90/ano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Look -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('look')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0009_Look.png" alt="Look" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Looke</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$16,90/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ubook Plus -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('ubook')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0008_UbookPlus.png" alt="Ubook Plus" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Ubook Plus</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs">Assinatura exclusiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estuda+ -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('estuda')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0007_Estuda+.png" alt="Estuda+" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Estuda+</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs">Assinatura exclusiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fluid -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('fluid')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0006_Fluid.png" alt="Fluid" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Fluid</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$15,99/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlist -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('playlist')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0005_PLAYLIST.png" alt="Playlist" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Playlist</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs">Assinatura exclusiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revistaria -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('revistaria')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0004_Revistaria.png" alt="Revistaria" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Revistaria</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs">Assinatura exclusiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kindle Pass -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('kindle')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0003_KIDLE-PASS.png" alt="Kindle Pass" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Kindle Pass</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$59,90/mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pequenos Leitores -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('pequenosLeitores')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0002_PequenosLeitores.png" alt="Pequenos Leitores" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Pequenos Leitores</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs">Assinatura exclusiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hub Vantagens -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('hub')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0001_HUB-Vantagens.png" alt="Hub Vantagens" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">Hub Vantagens</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs">Assinatura exclusiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- +Qnutri -->
+                <div class="app-card bg-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-orange-500" onclick="openAppModal('qnutri')">
+                    <div class="flex flex-col items-center">
+                        <img src="imagens/objstd/standard_0000_+qnutri.png" alt="+Qnutri" class="w-16 h-16 object-contain mb-3">
+                        <h3 class="text-base font-bold text-gray-800 text-center mb-2">+Qnutri</h3>
+                        <div class="text-center">
+                            <p class="text-green-600 font-bold text-sm">Com Objetivo: R$10</p>
+                            <p class="text-gray-400 text-xs line-through">Sem: R$39,90/ano</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para detalhes dos apps -->
+    <div id="appModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4" onclick="closeAppModal(event)">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
+            <div class="sticky top-0 bg-gradient-to-r from-orange-500 to-red-600 text-white p-6 rounded-t-2xl flex justify-between items-center">
+                <h3 id="modalTitle" class="text-2xl font-bold"></h3>
+                <button onclick="closeAppModal()" class="text-white hover:text-gray-200 transition-colors">
+                    <i class="fa-solid fa-times text-3xl"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <img id="modalIcon" src="" alt="App Icon" class="w-32 h-32 object-contain mx-auto md:mx-0">
+                    <div class="flex-1">
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">Sobre o aplicativo</h4>
+                        <p id="modalDescription" class="text-gray-600 leading-relaxed"></p>
+                    </div>
+                </div>
+                <div id="modalFeatures" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white text-gray-800">
+        <div class="h-4 bg-orange-500"></div>
+        <div class="bg-gray-800 h-4"></div>
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-8 rounded-lg -mt-24 relative z-10 shadow-2xl">
+                <div class="flex justify-center mb-8">
+                    <img src="imagens/Objetivo-Logord.png" alt="Logo da Objetivo Fibra no Rodapé" class="h-12">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3">Objetivo Fibra</h3>
+                        <p class="text-gray-600">Internet de alta velocidade para você e sua família.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3">Links Rápidos</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><a href="index.html" class="hover:text-orange-500">Início</a></li>
+                            <li><a href="index.html#planos" class="hover:text-orange-500">Planos</a></li>
+                            <li><a href="apps.html" class="hover:text-orange-500">Objetivo Play</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3">Contato</h3>
+                        <p class="text-gray-600">WhatsApp: (81) 9 9824-6777</p>
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-center gap-6">
+                    <a href="#" class="text-gray-500 hover:text-orange-500 transition-colors">
+                        <i class="fa-brands fa-facebook text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-orange-500 transition-colors">
+                        <i class="fa-brands fa-instagram text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-800 text-gray-400 py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>Desenvolvido pela <a href="#" class="text-orange-500 font-bold hover:underline">Almeida Estudios</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos aplicativos
+        const appsData = {
+            // OBJETIVO PLAY PREMIUM
+            'disney': {
+                name: 'Disney+',
+                icon: 'imagens/objprm/Playpremium_0005_Disney+.png',
+                category: 'premium',
+                description: 'Acesso ilimitado ao catálogo completo do Disney+, incluindo filmes, séries e conteúdo exclusivo da Disney, Pixar, Marvel, Star Wars e National Geographic.',
+                features: [
+                    'Catálogo completo de filmes e séries',
+                    'Conteúdo exclusivo Marvel e Star Wars',
+                    'Animações Pixar e Disney',
+                    'Documentários National Geographic',
+                    'Qualidade 4K Ultra HD',
+                    'Até 4 telas simultâneas'
+                ]
+            },
+            'hbo': {
+                name: 'HBO Max',
+                icon: 'imagens/objprm/Playpremium_0004_HBO.png',
+                category: 'premium',
+                description: 'Streamings de filmes, séries e produções originais HBO Max. Assista o melhor do entretenimento com qualidade premium.',
+                features: [
+                    'Séries originais HBO',
+                    'Filmes blockbusters',
+                    'Conteúdo Warner Bros',
+                    'DC Comics e universo DC',
+                    'Produções exclusivas',
+                    'Qualidade HD e 4K'
+                ]
+            },
+            'queima': {
+                name: 'Queima Diária',
+                icon: 'imagens/objprm/Playpremium_0003_QueimaDiaria.png',
+                category: 'premium',
+                description: 'Plataforma de fitness com treinos diários personalizados, programas de emagrecimento e acompanhamento nutricional.',
+                features: [
+                    'Treinos personalizados diários',
+                    'Programas de emagrecimento',
+                    'Acompanhamento nutricional',
+                    'Exercícios para todos os níveis',
+                    'Vídeos em alta qualidade',
+                    'Comunidade fitness ativa'
+                ]
+            },
+            'kaspersky': {
+                name: 'Kaspersky Premium',
+                icon: 'imagens/objprm/Playpremium_0002_kaspersky.png',
+                category: 'premium',
+                description: 'Proteção completa premium para seus dispositivos com antivírus, anti-ransomware, firewall e proteção de privacidade.',
+                features: [
+                    'Proteção antivírus avançada',
+                    'Anti-ransomware e anti-phishing',
+                    'Firewall bidirecional',
+                    'Proteção de webcam e microfone',
+                    'VPN ilimitado',
+                    'Gerenciador de senhas',
+                    'Proteção para até 5 dispositivos'
+                ]
+            },
+            'zen': {
+                name: 'Zen',
+                icon: 'imagens/objprm/Playpremium_0001_Zen.png',
+                category: 'premium',
+                description: 'Aplicativo de meditação e bem-estar com programas guiados para redução de estresse, ansiedade e melhora do sono.',
+                features: [
+                    'Meditações guiadas',
+                    'Programas anti-estresse',
+                    'Exercícios de respiração',
+                    'Sons relaxantes para dormir',
+                    'Cursos de mindfulness',
+                    'Conteúdo atualizado semanalmente'
+                ]
+            },
+            'smart': {
+                name: 'SMART Content',
+                icon: 'imagens/objprm/Playpremium_0000_SMARTcontent.png',
+                category: 'premium',
+                description: 'Plataforma educacional com cursos, palestras e conteúdos exclusivos para desenvolvimento pessoal e profissional.',
+                features: [
+                    'Cursos online certificados',
+                    'Palestras com especialistas',
+                    'Conteúdo de desenvolvimento pessoal',
+                    'Trilhas de aprendizado',
+                    'Certificados digitais',
+                    'Acesso ilimitado ao catálogo'
+                ]
+            },
+            'roteador': {
+                name: 'Roteador Mesh',
+                icon: 'imagens/Roteador.png',
+                category: 'premium',
+                description: 'Roteador Mesh para cobertura Wi-Fi completa em toda a sua casa, eliminando pontos cegos e garantindo conexão estável em todos os cômodos.',
+                features: [
+                    'Cobertura Wi-Fi em toda a casa',
+                    'Elimina pontos cegos de sinal',
+                    'Conexão estável em todos os cômodos',
+                    'Fácil instalação e configuração',
+                    'Tecnologia Mesh inteligente',
+                    'Suporte a múltiplos dispositivos'
+                ]
+            },
+
+            // OBJETIVO PLAY STANDARD
+            'deezer': {
+                name: 'Deezer',
+                icon: 'imagens/objstd/standard_0015_Deezer.png',
+                category: 'standard',
+                description: 'Streaming de música com milhões de faixas, playlists personalizadas e podcasts.',
+                features: [
+                    'Mais de 90 milhões de músicas',
+                    'Playlists personalizadas',
+                    'Podcasts e audiobooks',
+                    'Qualidade de áudio premium',
+                    'Modo offline',
+                    'Sem anúncios'
+                ]
+            },
+            'exitlag': {
+                name: 'ExitLag',
+                icon: 'imagens/objstd/standard_0014_Exitlag.png',
+                category: 'standard',
+                description: 'Otimizador de conexão para jogos online, reduzindo lag e melhorando a estabilidade da conexão.',
+                features: [
+                    'Redução de ping e lag',
+                    'Rotas otimizadas para jogos',
+                    'Suporte a mais de 1000 jogos',
+                    'Proteção contra DDoS',
+                    'Estatísticas em tempo real',
+                    'Interface simples e intuitiva'
+                ]
+            },
+            'socialcomics': {
+                name: 'Social Comics',
+                icon: 'imagens/objstd/standard_0013_SocialComics.png',
+                category: 'standard',
+                description: 'Biblioteca digital de quadrinhos e graphic novels com títulos nacionais e internacionais.',
+                features: [
+                    'Milhares de quadrinhos digitais',
+                    'HQs nacionais e internacionais',
+                    'Graphic novels exclusivas',
+                    'Leitura offline',
+                    'Organização por coleções',
+                    'Novos títulos mensalmente'
+                ]
+            },
+            'playkids': {
+                name: 'Playkids',
+                icon: 'imagens/objstd/standard_0012_Playkids.png',
+                category: 'standard',
+                description: 'Plataforma de entretenimento educativo infantil com jogos, vídeos e atividades para crianças.',
+                features: [
+                    'Conteúdo educativo para crianças',
+                    'Jogos interativos',
+                    'Vídeos e desenhos animados',
+                    'Ambiente 100% seguro',
+                    'Controle parental',
+                    'Atividades por faixa etária'
+                ]
+            },
+            'skylight': {
+                name: 'Skylight',
+                icon: 'imagens/objstd/standard_0011_Skylight.png',
+                category: 'standard',
+                description: 'Aplicativo de organização pessoal e produtividade com ferramentas para gestão de tarefas e projetos.',
+                features: [
+                    'Gestão de tarefas',
+                    'Calendário integrado',
+                    'Lembretes inteligentes',
+                    'Compartilhamento de projetos',
+                    'Sincronização multi-dispositivo',
+                    'Interface intuitiva'
+                ]
+            },
+            'kasperskybasic': {
+                name: 'Kaspersky Básico',
+                icon: 'imagens/objstd/standard_0010_Kasperslybasico.png',
+                category: 'standard',
+                description: 'Proteção essencial antivírus para seu computador e smartphone.',
+                features: [
+                    'Antivírus em tempo real',
+                    'Proteção contra malware',
+                    'Navegação segura',
+                    'Atualizações automáticas',
+                    'Proteção para 1 dispositivo',
+                    'Interface leve e rápida'
+                ]
+            },
+            'look': {
+                name: 'Look',
+                icon: 'imagens/objstd/standard_0009_Look.png',
+                category: 'standard',
+                description: 'Plataforma de beleza e bem-estar com tutoriais, dicas e consultorias online.',
+                features: [
+                    'Tutoriais de beleza',
+                    'Dicas de maquiagem',
+                    'Consultoria de estilo',
+                    'Análise de pele',
+                    'Tendências de moda',
+                    'Comunidade beauty'
+                ]
+            },
+            'ubook': {
+                name: 'Ubook Plus',
+                icon: 'imagens/objstd/standard_0008_UbookPlus.png',
+                category: 'standard',
+                description: 'Biblioteca digital de audiobooks com milhares de títulos nacionais e internacionais.',
+                features: [
+                    'Milhares de audiobooks',
+                    'Títulos best-sellers',
+                    'Lançamentos mensais',
+                    'Narração profissional',
+                    'Download para ouvir offline',
+                    'Sincronização entre dispositivos'
+                ]
+            },
+            'estuda': {
+                name: 'Estuda+',
+                icon: 'imagens/objstd/standard_0007_Estuda+.png',
+                category: 'standard',
+                description: 'Plataforma educacional com videoaulas, exercícios e simulados para estudantes.',
+                features: [
+                    'Videoaulas de todas as matérias',
+                    'Exercícios e simulados',
+                    'Preparação para ENEM',
+                    'Planos de estudo personalizados',
+                    'Resolução de questões',
+                    'Acompanhamento de desempenho'
+                ]
+            },
+            'fluid': {
+                name: 'Fluid',
+                icon: 'imagens/objstd/standard_0006_Fluid.png',
+                category: 'standard',
+                description: 'Aplicativo de hidratação e saúde que ajuda você a manter hábitos saudáveis.',
+                features: [
+                    'Lembretes de hidratação',
+                    'Registro de consumo de água',
+                    'Metas personalizadas',
+                    'Estatísticas e gráficos',
+                    'Dicas de saúde',
+                    'Integração com wearables'
+                ]
+            },
+            'playlist': {
+                name: 'Playlist',
+                icon: 'imagens/objstd/standard_0005_PLAYLIST.png',
+                category: 'standard',
+                description: 'Curadoria musical com playlists exclusivas para todos os momentos e estilos.',
+                features: [
+                    'Playlists curadas',
+                    'Todos os estilos musicais',
+                    'Descoberta de novos artistas',
+                    'Criação de playlists pessoais',
+                    'Compartilhamento social',
+                    'Atualização semanal'
+                ]
+            },
+            'revistaria': {
+                name: 'Revistaria',
+                icon: 'imagens/objstd/standard_0004_Revistaria.png',
+                category: 'standard',
+                description: 'Banca digital com acesso ilimitado a revistas nacionais e internacionais.',
+                features: [
+                    'Centenas de revistas digitais',
+                    'Títulos nacionais e internacionais',
+                    'Edições atualizadas',
+                    'Leitura offline',
+                    'Todas as categorias',
+                    'Arquivo de edições anteriores'
+                ]
+            },
+            'kindle': {
+                name: 'Kindle Pass',
+                icon: 'imagens/objstd/standard_0003_KIDLE-PASS.png',
+                category: 'standard',
+                description: 'Acesso a catálogo rotativo de eBooks incluindo best-sellers e clássicos.',
+                features: [
+                    'Milhares de eBooks',
+                    'Best-sellers incluídos',
+                    'Livros de todos os gêneros',
+                    'Leitura em qualquer dispositivo',
+                    'Sincronização de página',
+                    'Catálogo atualizado mensalmente'
+                ]
+            },
+            'pequenosLeitores': {
+                name: 'Pequenos Leitores',
+                icon: 'imagens/objstd/standard_0002_PequenosLeitores.png',
+                category: 'standard',
+                description: 'Biblioteca digital infantil com livros interativos e educativos para crianças.',
+                features: [
+                    'Livros infantis ilustrados',
+                    'Histórias interativas',
+                    'Narração de áudio',
+                    'Conteúdo educativo',
+                    'Organização por idade',
+                    'Novos títulos mensais'
+                ]
+            },
+            'hub': {
+                name: 'Hub Vantagens',
+                icon: 'imagens/objstd/standard_0001_HUB-Vantagens.png',
+                category: 'standard',
+                description: 'Plataforma de descontos e benefícios exclusivos em diversos estabelecimentos parceiros.',
+                features: [
+                    'Descontos em estabelecimentos',
+                    'Cashback em compras',
+                    'Ofertas exclusivas',
+                    'Parcerias nacionais',
+                    'Cupons digitais',
+                    'Economia garantida'
+                ]
+            },
+            'qnutri': {
+                name: '+Qnutri',
+                icon: 'imagens/objstd/standard_0000_+qnutri.png',
+                category: 'standard',
+                description: 'Aplicativo de nutrição com planos alimentares personalizados e receitas saudáveis.',
+                features: [
+                    'Planos alimentares personalizados',
+                    'Receitas saudáveis',
+                    'Contador de calorias',
+                    'Acompanhamento nutricional',
+                    'Lista de compras inteligente',
+                    'Dicas de alimentação'
+                ]
+            }
+        };
+
+        // Função para abrir o modal
+        function openAppModal(appId) {
+            const app = appsData[appId];
+            if (!app) return;
+
+            const modal = document.getElementById('appModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalFeatures = document.getElementById('modalFeatures');
+
+            // Definir cor do header baseado na categoria
+            const headerElement = modal.querySelector('.sticky');
+            if (app.category === 'premium') {
+                headerElement.className = 'sticky top-0 bg-gradient-to-r from-orange-500 to-red-600 text-white p-6 rounded-t-2xl flex justify-between items-center';
+            } else {
+                headerElement.className = 'sticky top-0 bg-gradient-to-r from-orange-500 to-red-600 text-white p-6 rounded-t-2xl flex justify-between items-center';
+            }
+
+            modalTitle.textContent = app.name;
+            modalIcon.src = app.icon;
+            modalIcon.alt = app.name;
+            modalDescription.textContent = app.description;
+
+            // Adicionar recursos
+            modalFeatures.innerHTML = '<h4 class="text-xl font-bold text-gray-800 mb-4">Recursos principais</h4>';
+            const featuresList = document.createElement('ul');
+            featuresList.className = 'space-y-2';
+            
+            app.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-3 text-gray-700';
+                li.innerHTML = `
+                    <i class="fa-solid fa-check-circle text-orange-500 mt-1"></i>
+                    <span>${feature}</span>
+                `;
+                featuresList.appendChild(li);
+            });
+            
+            modalFeatures.appendChild(featuresList);
+
+            // Mostrar modal
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Função para fechar o modal
+        function closeAppModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            
+            const modal = document.getElementById('appModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal com tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeAppModal();
+            }
+        });
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+    </script>
+
+</body>
+</html>

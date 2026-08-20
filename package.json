@@ -1,0 +1,20 @@
+{
+  "name": "portal-do-assinante-objetivo-fibra",
+  "version": "1.0.0",
+  "description": "Portal do Assinante integrado ao ERP IXC Soft",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3"
+  }
+}

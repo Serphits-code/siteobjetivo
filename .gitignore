@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment and sensitive credentials
+.env
+.env.local
+.env.*.local
+
+# Logs and scratch files
+*.log
+logs/
+scratch/
+.system_generated/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

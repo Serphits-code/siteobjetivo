@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objetivo Fibra - Conecte-se com a Objetivo!</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <style>
+        /* Estilos personalizados para aplicar a fonte Inter e o gradiente */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Fundo cinza claro para a página inteira */
+        }
+        .bg-gradient-custom {
+            background-image: linear-gradient(120deg, #EA580C, #F97316, #FB923C);
+        }
+        /* Efeito de brilho sutil no fundo */
+        .background-glow::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            width: 100%;
+            max-width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 60%);
+            transform: translateX(-50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Efeito de brilho no hover */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            transform: translateX(-100%) skewX(-25deg);
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .shine-effect:hover::after {
+            animation: shine 1.5s linear infinite;
+        }
+        @keyframes shine {
+            100% {
+                transform: translateX(250%) skewX(-25deg);
+            }
+        }
+        /* Efeito flutuante no hover */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        .card-float:hover {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Animações customizadas para os cards premium */
+        @keyframes pulse-slow {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.95;
+            }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes bounce-slow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 2s ease-in-out infinite;
+        }
+        /* Estilo para o container do mapa */
+        #map {
+            height: 450px;
+            border-radius: 1rem;
+            z-index: 10;
+        }
+        /* Estilo para o container do mapa com botão */
+        .map-container {
+            position: relative;
+        }
+        /* Botão de localização atual */
+        .location-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+            background: white;
+            border: 2px solid rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .location-btn:hover {
+            background: #EA580C;
+            color: white;
+            border-color: #EA580C;
+        }
+        .location-btn.loading {
+            opacity: 0.7;
+            cursor: wait;
+        }
+        .location-btn i {
+            font-size: 16px;
+        }
+        /* Fix para overflow horizontal no mobile */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <div class="bg-gradient-custom">
+        <div class="relative min-h-screen flex flex-col background-glow">
+
+            <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 z-20">
+                <div class="flex justify-between items-center">
+                    <div class="text-2xl font-bold">
+                        <img src="imagens/Objetivo-Logo.png" alt="Logo da Objetivo Fibra" class="h-9 w-auto">
+                    </div>
+
+                    <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium uppercase">
+                        <a href="index.html" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Início</a>
+                        <a href="#planos" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Planos</a>
+                        <a href="apps.html" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Objetivo Play</a>
+                        <a href="personalize.html" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Personalize</a>
+                        <a href="#contato" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Contato</a>
+                    </nav>
+
+                    <div class="hidden md:flex items-center space-x-4">
+                        <a href="https://wa.me/5581998246777" target="_blank" class="flex items-center space-x-2 text-sm transition-transform duration-300 hover:scale-105">
+                            <div class="border-2 border-white rounded-full p-2 w-9 h-9 flex items-center justify-center">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div class="text-left">
+                                <span class="font-light text-xs uppercase">WhatsApp</span>
+                                <span class="block font-bold">(81) 9 9824-6777</span>
+                            </div>
+                        </a>
+                        <a href="portal.html" class="flex items-center space-x-2 border-2 border-white rounded-full px-4 py-2 text-sm font-bold uppercase hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                            <i class="fa-solid fa-user mr-2"></i>
+                            <span>Área do Cliente</span>
+                        </a>
+                    </div>
+                    
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                            <i class="fa-solid fa-bars fa-2x"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Mobile -->
+                <div id="mobile-menu" class="hidden md:hidden bg-white/10 backdrop-blur-md rounded-lg mt-4 p-4">
+                    <nav class="flex flex-col space-y-4 text-center">
+                        <a href="index.html" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Início</a>
+                        <a href="#planos" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Planos</a>
+                        <a href="apps.html" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Objetivo Play</a>
+                        <a href="personalize.html" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Personalize</a>
+                        <a href="#contato" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Contato</a>
+                        <a href="portal.html" class="bg-white/20 text-white font-bold py-2 rounded-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-user"></i>
+                            Área do Cliente
+                        </a>
+                        <hr class="border-white/20">
+                        <a href="https://wa.me/5581998246777" target="_blank" class="text-white font-bold py-2 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            (81) 9 9824-6777
+                        </a>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow flex items-center z-10">
+                <div class="w-full lg:w-1/2 pb-12">
+                    <div class="text-center lg:text-left">
+                        <div class="inline-block bg-white/20 backdrop-blur-sm rounded-md px-4 py-2 mb-4">
+                            <p class="text-lg font-medium">Velocidade que cativa, serviço que satisfaz, rápida e eficiente!</p>
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">Conecte-se<br>com a Objetivo!</h1>
+                        
+                        <div class="mt-8 flex justify-center lg:justify-start">
+                            <div class="flex flex-col items-center lg:items-start w-full max-w-xs mx-auto lg:mx-0">
+                                <div class="border-2 border-white rounded-t-2xl p-4 text-center bg-white/10 backdrop-blur-sm w-full">
+                                    <div class="flex justify-center items-center">
+                                        <span class="text-8xl font-black tracking-tighter leading-none text-white">600</span>
+                                        <div class="ml-2">
+                                            <span class="block font-bold text-white text-5xl leading-none">ME</span>
+                                            <span class="block font-bold text-white text-5xl leading-none">GA</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-white font-semibold mt-2 text-sm">com wi-fi 6 e instalação grátis*</p>
+                                </div>
+                                <div class="bg-white text-orange-500 rounded-b-2xl p-4 shadow-2xl w-full text-center">
+                                    <div class="flex flex-col items-center">
+                                        <div class="flex items-end justify-center">
+                                            <div class="text-left mr-2 text-gray-600">
+                                                <span class="block text-md font-medium">por</span>
+                                                <span class="block text-lg font-bold text-orange-500">R$</span>
+                                            </div>
+                                            <span class="text-8xl font-black tracking-tighter leading-none">110</span>
+                                            <div class="text-left ml-1">
+                                                <span class="block text-3xl font-bold leading-none">,00</span>
+                                                <span class="block text-lg font-medium text-gray-600">/mês</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <div class="absolute bottom-0 right-80 w-full lg:w-1/2 h-full hidden lg:flex items-end z-0">
+                <img src="imagens/objetivo-banner2.webp"
+                    alt="Casal feliz usando notebook e celular"
+                    class="w-full h-auto">
+                <div class="absolute bottom-40 right-16 bg-white/20 backdrop-blur-md rounded-lg p-3 text-center shadow-lg">
+                    <p class="font-bold">Fibra Objetivo</p>
+                    <p class="text-sm">Você 100% conectado</p>
+                </div>
+            </div>
+
+            <footer class="w-full bg-white/10 backdrop-blur-sm z-20 py-6">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-wrap justify-center md:justify-between items-center gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="hidden sm:block">
+                              <i class="fa-brands fa-whatsapp fa-3x"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Fale conosco pelo WhatsApp</h3>
+                                <p class="text-sm text-orange-200">Atendimento rápido e personalizado.</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5581998246777" target="_blank" class="bg-green-500 hover:bg-green-600 transition-all duration-300 text-white font-bold rounded-full px-8 py-3 hover:scale-105 flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            CHAMAR NO WHATSAPP
+                        </a>
+                        <a href="#planos" class="flex items-center gap-3 bg-white/20 hover:bg-white/30 transition-all duration-300 rounded-lg p-3 hover:scale-105">
+                            <div class="bg-green-500 rounded-full p-2 w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Confira nossos planos</h4>
+                                <p class="text-sm text-orange-200">e fique conectado</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <section class="bg-white text-gray-800 py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-800">Fibra de ponta a ponta</h2>
+                <div class="mt-4 mx-auto h-1 w-48 bg-orange-500"></div>
+            </div>
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+                <div class="text-left p-4 rounded-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="flex items-center gap-4">
+                        <div class="flex-shrink-0 bg-orange-500 rounded-lg p-4 flex items-center justify-center h-20 w-20">
+                            <i class="fa-solid fa-wrench fa-2x text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-orange-500 leading-tight">Instalação<br>grátis</h3>
+                    </div>
+                    <p class="mt-4 text-gray-600">A Fibra Objetivo oferece instalação sem custo para planos de 12 meses de fidelidade.</p>
+                </div>
+                <div class="text-left p-4 rounded-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="flex items-center gap-4">
+                        <div class="flex-shrink-0 bg-orange-500 rounded-lg p-4 flex items-center justify-center h-20 w-20">
+                            <i class="fa-solid fa-wifi fa-2x text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-orange-500 leading-tight">Wi-Fi 6</h3>
+                    </div>
+                    <p class="mt-4 text-gray-600">Wi-fi grátis para toda a família navegar ao mesmo tempo com a ultravelocidade da internet de fibra ótica.</p>
+                </div>
+                <div class="text-left p-4 rounded-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="flex items-center gap-4">
+                        <div class="flex-shrink-0 bg-orange-500 rounded-lg p-4 flex items-center justify-center h-20 w-20">
+                           <i class="fa-solid fa-gamepad fa-2x text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-orange-500 leading-tight">Vários<br>dispositivos</h3>
+                    </div>
+                    <p class="mt-4 text-gray-600">Acesse a internet na sua casa, de vários dispositivos ao mesmo tempo e com muita estabilidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivo Play Section -->
+    <section class="bg-gray-900 py-16 lg:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Texto -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full mb-6">
+                        <i class="fa-solid fa-play-circle"></i>
+                        <span class="font-semibold text-sm uppercase">Exclusivo para assinantes</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-5xl font-extrabold text-white mb-6">
+                        Conheça o <span class="text-orange-500">Objetivo Play</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Adicione aplicativos exclusivos ao seu plano e aproveite o melhor do streaming, jogos, música e muito mais. São mais de <span class="text-white font-bold">20 apps</span> disponíveis para você escolher!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="apps.html" class="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-orange-500/30">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            Ver todos os apps
+                        </a>
+                        <a href="personalize.html" class="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-orange-500 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 hover:bg-white/5">
+                            <i class="fa-solid fa-sliders"></i>
+                            Personalizar plano
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Apps Grid -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-purple-500/20 blur-3xl rounded-full"></div>
+                    <div class="relative grid grid-cols-2 gap-6">
+                        <!-- Disney+ -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 shadow-xl hover:scale-105 transition-transform duration-300 border border-gray-700/50">
+                            <div class="flex items-center gap-4">
+                                <img src="imagens/objprm/Playpremium_0005_Disney+.png" alt="Disney+" class="w-16 h-16 object-contain">
+                                <div>
+                                    <h4 class="text-white font-bold text-lg">Disney+</h4>
+                                    <span class="text-xs text-orange-400 font-semibold uppercase">Premium</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-3">Filmes, séries e conteúdo exclusivo Disney, Marvel e Star Wars.</p>
+                        </div>
+                        
+                        <!-- HBO Max -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 shadow-xl hover:scale-105 transition-transform duration-300 border border-gray-700/50">
+                            <div class="flex items-center gap-4">
+                                <img src="imagens/objprm/Playpremium_0004_HBO.png" alt="HBO Max" class="w-16 h-16 object-contain">
+                                <div>
+                                    <h4 class="text-white font-bold text-lg">HBO Max</h4>
+                                    <span class="text-xs text-orange-400 font-semibold uppercase">Premium</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-3">Séries originais HBO, filmes blockbusters e conteúdo Warner Bros.</p>
+                        </div>
+                        
+                        <!-- ExitLag -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 shadow-xl hover:scale-105 transition-transform duration-300 border border-gray-700/50">
+                            <div class="flex items-center gap-4">
+                                <img src="imagens/objstd/standard_0014_Exitlag.png" alt="ExitLag" class="w-16 h-16 object-contain">
+                                <div>
+                                    <h4 class="text-white font-bold text-lg">ExitLag</h4>
+                                    <span class="text-xs text-gray-400 font-semibold uppercase">Standard</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-3">Otimizador de conexão para games. Reduza o ping e domine!</p>
+                        </div>
+                        
+                        <!-- Deezer -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 shadow-xl hover:scale-105 transition-transform duration-300 border border-gray-700/50">
+                            <div class="flex items-center gap-4">
+                                <img src="imagens/objstd/standard_0015_Deezer.png" alt="Deezer" class="w-16 h-16 object-contain">
+                                <div>
+                                    <h4 class="text-white font-bold text-lg">Deezer</h4>
+                                    <span class="text-xs text-gray-400 font-semibold uppercase">Standard</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-3">Mais de 90 milhões de músicas e podcasts sem anúncios.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Badge +20 apps -->
+                    <div class="mt-8 text-center">
+                        <a href="apps.html" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-3 rounded-full shadow-lg transition-all duration-300 hover:scale-105">
+                            +20 apps disponíveis
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="planos" class="bg-gradient-custom py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-white">Fibra Objetivo, soluções para você aproveitar 100%</h2>
+                <div class="mt-4 mx-auto h-1 w-48 bg-white"></div>
+            </div>
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Plano 50MB -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Plano Inicial</h3>
+                        <p class="text-gray-500 text-sm mt-1">Ideal para o dia a dia</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-black text-gray-800">50<span class="text-3xl">Mb</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-check-circle text-orange-500"></i>
+                            <span>Instalação Grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-wifi text-orange-500"></i>
+                            <span>Wi-Fi</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-tv text-orange-500"></i>
+                            <span>Objetivo TV</span>
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="text-center mb-4">
+                            <span class="text-gray-500 text-sm">por apenas</span>
+                            <div class="text-4xl font-black text-gray-800">R$ 50<span class="text-xl text-gray-500">/mês</span></div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-orange-500 text-white font-bold py-3 rounded-lg hover:bg-orange-600 transition-colors duration-300">CONTRATAR</a>
+                    </div>
+                </div>
+
+                <!-- Plano 100MB -->
+                <div class="bg-orange-500 rounded-2xl shadow-lg p-8 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative">
+                    <span class="absolute top-4 right-4 bg-white text-orange-500 font-bold text-xs uppercase px-3 py-1 rounded-full">Popular</span>
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-white">Plano Conectado</h3>
+                        <p class="text-orange-100 text-sm mt-1">Streaming e redes sociais</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-black text-white">100<span class="text-3xl">Mb</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Instalação Grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-wifi"></i>
+                            <span>Wi-Fi</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-tv"></i>
+                            <span>Objetivo TV</span>
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="text-center mb-4">
+                            <span class="text-orange-100 text-sm">por apenas</span>
+                            <div class="text-4xl font-black text-white">R$ 60<span class="text-xl text-orange-100">/mês</span></div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-white text-orange-500 font-bold py-3 rounded-lg hover:bg-orange-50 transition-colors duration-300">CONTRATAR</a>
+                    </div>
+                </div>
+
+                <!-- Plano 200MB -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Plano Família</h3>
+                        <p class="text-gray-500 text-sm mt-1">Vários aparelhos conectados</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-black text-gray-800">200<span class="text-3xl">Mb</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-check-circle text-orange-500"></i>
+                            <span>Instalação Grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-wifi text-orange-500"></i>
+                            <span>Wi-Fi</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-tv text-orange-500"></i>
+                            <span>Objetivo TV</span>
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="text-center mb-4">
+                            <span class="text-gray-500 text-sm">por apenas</span>
+                            <div class="text-4xl font-black text-gray-800">R$ 70<span class="text-xl text-gray-500">/mês</span></div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-orange-500 text-white font-bold py-3 rounded-lg hover:bg-orange-600 transition-colors duration-300">CONTRATAR</a>
+                    </div>
+                </div>
+
+                <!-- Plano 400MB -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border-2 border-orange-200">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Plano Básico</h3>
+                        <p class="text-gray-500 text-sm mt-1">Mais velocidade</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-black text-gray-800">400<span class="text-3xl">Mb</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-check-circle text-orange-500"></i>
+                            <span>Instalação Grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-wifi text-orange-500"></i>
+                            <span>Wi-Fi</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-tv text-orange-500"></i>
+                            <span>Objetivo TV</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i class="fa-solid fa-gift text-orange-500"></i>
+                            <span>Objetivo Play Standard</span>
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="text-center mb-4">
+                            <span class="text-gray-500 text-sm">por apenas</span>
+                            <div class="text-4xl font-black text-gray-800">R$ 85<span class="text-xl text-gray-500">/mês</span></div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-orange-500 text-white font-bold py-3 rounded-lg hover:bg-orange-600 transition-colors duration-300">CONTRATAR</a>
+                    </div>
+                </div>
+
+                <!-- Plano 600MB - Streaming -->
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl shadow-xl p-8 flex flex-col transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 relative border-2 border-orange-400">
+                    <span class="absolute top-4 right-4 bg-white text-orange-600 font-bold text-xs uppercase px-3 py-1 rounded-full flex items-center gap-1">
+                        <i class="fa-solid fa-star"></i> Recomendado
+                    </span>
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-white">Plano Streaming</h3>
+                        <p class="text-orange-100 text-sm mt-1">Streaming 4K e muito mais</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-black text-white">600<span class="text-3xl">Mb</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Instalação Grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-wifi"></i>
+                            <span>Wi-Fi 6</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-tv"></i>
+                            <span>Objetivo TV</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-gift"></i>
+                            <span>1 App Premium grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-orange-200 text-sm italic">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>ou troque o app por Roteador Mesh</span>
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="text-center mb-4">
+                            <span class="text-orange-100 text-sm">por apenas</span>
+                            <div class="text-4xl font-black text-white">R$ 110<span class="text-xl text-orange-100">/mês</span></div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-white text-orange-600 font-bold py-3 rounded-lg hover:bg-orange-50 transition-colors duration-300">CONTRATAR</a>
+                    </div>
+                </div>
+
+                <!-- Plano 800MB - Gaming -->
+                <div class="bg-gradient-to-br from-orange-600 to-red-600 rounded-2xl shadow-xl p-8 flex flex-col transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 relative border-2 border-orange-500">
+                    <span class="absolute top-4 right-4 bg-yellow-400 text-gray-900 font-bold text-xs uppercase px-3 py-1 rounded-full flex items-center gap-1">
+                        <i class="fa-solid fa-crown"></i> Premium
+                    </span>
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-white">Plano Gaming</h3>
+                        <p class="text-orange-100 text-sm mt-1">Máxima performance</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-black text-white">800<span class="text-3xl">Mb</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Instalação Grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-wifi"></i>
+                            <span>Wi-Fi 6</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-tv"></i>
+                            <span>Objetivo TV</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-white">
+                            <i class="fa-solid fa-gift"></i>
+                            <span>1 App Premium + 1 Standard grátis</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-orange-200 text-sm italic">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>ou troque o app por Roteador Mesh</span>
+                        </li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="text-center mb-4">
+                            <span class="text-orange-100 text-sm">por apenas</span>
+                            <div class="text-4xl font-black text-white">R$ 140<span class="text-xl text-orange-100">/mês</span></div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-yellow-400 text-gray-900 font-bold py-3 rounded-lg hover:bg-yellow-300 transition-colors duration-300">CONTRATAR</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gradient-custom py-16 lg:py-24" id="planos">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-white">Fibra Objetivo, soluções para você aproveitar 100%</h2>
+                <div class="mt-4 mx-auto h-1 w-48 bg-white"></div>
+            </div>
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                            </button>
+                            <button id="next-slide" class="absolute top-1/2 -translate-y-1/2 -right-4 text-gray-300 hover:text-orange-500 transition-colors z-10">
+                                <i class="fa-solid fa-chevron-right fa-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gray-50 text-gray-800 py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-800">Consulte nossa área de cobertura</h2>
+                <p class="mt-4 text-lg text-gray-600">Verifique a disponibilidade de <strong>Fibra Óptica</strong> e <strong>Internet via Rádio</strong> na sua região.</p>
+                <div class="mt-4 mx-auto h-1 w-48 bg-orange-500"></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                <div class="lg:col-span-2 text-center lg:text-left">
+                    <h3 class="text-2xl font-bold text-orange-500 mb-4">Verifique a disponibilidade</h3>
+                    <p class="text-gray-600 mb-6">Digite o nome da sua cidade, bairro, endereço ou coordenadas abaixo para consultar a viabilidade técnica.</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="coverage-input" placeholder="Digite sua cidade, bairro ou endereço" class="bg-white text-gray-800 placeholder-gray-500 rounded-full px-5 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 w-full border border-gray-300">
+                        <button id="coverage-button" class="bg-orange-500 hover:bg-orange-600 transition-all duration-300 text-white font-bold rounded-full px-8 py-3 w-full sm:w-auto hover:scale-105">
+                            VERIFICAR
+                        </button>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500"><i class="fa-solid fa-circle-info text-orange-500 mr-1"></i> Dica: você também pode clicar diretamente em qualquer ponto no mapa.</p>
+                    <div id="coverage-result" class="mt-4 text-lg font-bold"></div>
+                </div>
+                <div class="lg:col-span-3">
+                    <div class="map-container">
+                        <button id="location-btn" class="location-btn" title="Usar minha localização">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                            <span>Minha Localização</span>
+                        </button>
+                        <div id="map" class="shadow-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="bg-gradient-custom relative overflow-hidden">
+        <div class="hidden lg:block absolute bottom-0 right-0 h-full w-1/2 bg-no-repeat bg-contain bg-right-bottom opacity-30" style="background-image: url('imagens/rodapelogo.png');"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-16 lg:py-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-white uppercase tracking-widest">Contrate Já</h2>
+                    <div class="mt-8 space-y-6">
+                        <a href="personalize.html" class="flex items-center gap-4 text-white text-xl font-semibold border-b-2 border-orange-400 pb-4 transition-all duration-300 hover:border-white">
+                            <i class="fas fa-sliders fa-2x"></i>
+                            <span>Personalize seu Plano</span>
+                            <i class="fas fa-chevron-right ml-auto"></i>
+                        </a>
+                        <a href="https://wa.me/5581998246777" target="_blank" class="flex items-center gap-4 text-white text-xl font-semibold border-b-2 border-orange-400 pb-4 transition-all duration-300 hover:border-white">
+                            <i class="fab fa-whatsapp fa-2x"></i>
+                            <span>Contrate via WhatsApp</span>
+                            <i class="fas fa-chevron-right ml-auto"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white uppercase tracking-widest">Autoatendimento<br>para Clientes</h2>
+                    <p class="mt-4 text-orange-200">Resolva o que precisa em poucos cliques</p>
+                    <div class="mt-8 flex flex-wrap justify-center md:justify-start gap-4">
+                        <a href="portal.html" class="flex flex-col items-center gap-2 text-white text-center p-4 bg-orange-500/50 rounded-lg transition-all duration-300 hover:bg-orange-500 min-w-[80px]">
+                            <i class="fa-brands fa-pix fa-2x"></i>
+                            <span class="text-sm font-semibold">Pagar com<br>Pix</span>
+                        </a>
+                        <a href="portal.html" class="flex flex-col items-center gap-2 text-white text-center p-4 bg-orange-500/50 rounded-lg transition-all duration-300 hover:bg-orange-500 min-w-[80px]">
+                            <i class="fas fa-lock fa-2x"></i>
+                            <span class="text-sm font-semibold">Área do<br>cliente</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center gap-2 text-white text-center p-4 bg-orange-500/50 rounded-lg transition-all duration-300 hover:bg-orange-500 min-w-[80px]">
+                            <i class="fab fa-whatsapp fa-2x"></i>
+                            <span class="text-sm font-semibold">Atendimento<br>via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white text-gray-800">
+        <div class="h-4 bg-orange-500"></div>
+        <div class="bg-gray-800 h-4"></div>
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-8 rounded-lg -mt-24 relative z-10 shadow-2xl">
+                <div class="flex justify-center mb-8">
+                    <img src="imagens/Objetivo-Logord.png" alt="Logo da Objetivo Fibra no Rodapé" class="h-12">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                    <div>
+                        <h4 class="font-bold uppercase text-gray-600">Contato</h4>
+                        <p class="mt-2 text-gray-500">WhatsApp<br>(81) 9 9824-6777</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase text-gray-600">Onde Ficamos</h4>
+                        <p class="mt-2 text-gray-500">Praça Dom Expedito Lopes, 82<br>Centro, Cachoeirinha - PE<br>55380-000</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase text-gray-600">Contratos</h4>
+                        <a href="#" class="block mt-2 text-gray-500 hover:text-orange-500">Contrato - Prestação de Serviço</a>
+                        <a href="#" class="block mt-2 text-gray-500 hover:text-orange-500">Contrato - Comodato</a>
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-center gap-6">
+                    <a href="#" class="text-gray-500 hover:text-orange-500 transition-colors">
+                        <i class="fab fa-instagram fa-2x"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-orange-500 transition-colors">
+                        <i class="fab fa-facebook-f fa-2x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-800 text-gray-400 py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>Desenvolvido pela <a href="#" class="text-orange-500 font-bold hover:underline">Almeida Estudios</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script do Slider de Vantagens
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = [
+                {
+                    icon: 'fa-solid fa-percent',
+                    title: 'Sem taxas adicionais',
+                    description: 'Aqui na Fibra Objetivo não cobramos taxa de instalação. Não precisa se preocupar com surpresas em seu boleto.',
+                    image: 'https://placehold.co/600x400/fb923c/ffffff?text=Imagem+1'
+                },
+                {
+                    icon: 'fa-solid fa-headset',
+                    title: 'Suporte humanizado',
+                    description: 'Nossa equipe está sempre pronta para te ajudar com qualquer dúvida ou problema, com um atendimento rápido e eficiente.',
+                    image: 'https://placehold.co/600x400/f97316/ffffff?text=Imagem+2'
+                },
+                {
+                    icon: 'fa-solid fa-rocket',
+                    title: 'Velocidade de verdade',
+                    description: 'Experimente a ultravelocidade da fibra ótica para jogar, assistir a filmes e séries, e trabalhar sem interrupções.',
+                    image: 'https://placehold.co/600x400/ea580c/ffffff?text=Imagem+3'
+                }
+            ];
+
+            let currentSlide = 0;
+            let isTransitioning = false;
+
+            const sliderImage = document.getElementById('slider-image');
+            const sliderIcon = document.getElementById('slider-icon');
+            const sliderTitle = document.getElementById('slider-title');
+            const sliderDescription = document.getElementById('slider-description');
+            const sliderTextContent = document.getElementById('slider-text-content');
+            const prevButton = document.getElementById('prev-slide');
+            const nextButton = document.getElementById('next-slide');
+
+            function changeSlide(direction) {
+                if (isTransitioning) return;
+                isTransitioning = true;
+
+                sliderTextContent.classList.add('opacity-0');
+                sliderImage.classList.add('opacity-0');
+
+                setTimeout(() => {
+                    currentSlide = (currentSlide + direction + slides.length) % slides.length;
+                    const newSlide = slides[currentSlide];
+
+                    sliderIcon.className = `${newSlide.icon} fa-2x text-white`;
+                    sliderTitle.innerHTML = newSlide.title;
+                    sliderDescription.textContent = newSlide.description;
+
+                    sliderImage.src = newSlide.image;
+                    
+                    sliderImage.onload = () => {
+                        sliderImage.classList.add('duration-0');
+                        sliderImage.classList.add('-translate-x-full');
+                        sliderImage.classList.remove('opacity-0');
+                        
+                        void sliderImage.offsetWidth;
+
+                        sliderImage.classList.remove('duration-0');
+                        
+                        requestAnimationFrame(() => {
+                            sliderTextContent.classList.remove('opacity-0');
+                            sliderImage.classList.remove('-translate-x-full');
+                        });
+                    };
+                    if (sliderImage.complete) {
+                        sliderImage.onload();
+                    }
+
+                }, 300);
+
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 1000);
+            }
+
+            nextButton.addEventListener('click', () => changeSlide(1));
+            prevButton.addEventListener('click', () => changeSlide(-1));
+        });
+    </script>
+
+<script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            // Endpoint oficial de cobertura
+            const API_URL = '/api/coverage';
+            
+            // Dados em memória
+            let fibraAreas = [];
+            let radioTorres = [];
+            let radioCoverageData = [];
+            let searchMarker = null;
+            let userLocationMarker = null;
+
+            // 1. INICIALIZAÇÃO DO MAPA (Sem delineamento de polígonos)
+            const map = L.map('map', {
+                zoomControl: true,
+                preferCanvas: true
+            }).setView([-8.489393, -36.237896], 11);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            // Algoritmo Ponto em Polígono (Ray-casting) para cálculo no frontend
+            function isPointInPolygon(point, vs) {
+                if (!Array.isArray(vs) || vs.length < 3) return false;
+                const x = point[0], y = point[1];
+                let inside = false;
+                for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {
+                    const xi = Array.isArray(vs[i]) ? vs[i][0] : vs[i].lat;
+                    const yi = Array.isArray(vs[i]) ? vs[i][1] : vs[i].lng;
+                    const xj = Array.isArray(vs[j]) ? vs[j][0] : vs[j].lat;
+                    const yj = Array.isArray(vs[j]) ? vs[j][1] : vs[j].lng;
+
+                    const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+                    if (intersect) inside = !inside;
+                }
+                return inside;
+            }
+
+            // Distância Haversine em metros
+            function getDistanceMeters(lat1, lon1, lat2, lon2) {
+                const R = 6371e3;
+                const φ1 = (lat1 * Math.PI) / 180;
+                const φ2 = (lat2 * Math.PI) / 180;
+                const Δφ = ((lat2 - lat1) * Math.PI) / 180;
+                const Δλ = ((lon2 - lon1) * Math.PI) / 180;
+                const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+                return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+            }
+
+            // 2. CARREGAR DADOS DE COBERTURA (Fibra + Torres de Rádio + Zonas de Sinal)
+            async function loadCoverageDataset() {
+                try {
+                    const res = await fetch(`${API_URL}/data`);
+                    if (res && res.ok) {
+                        const data = await res.json();
+                        if (data.success) {
+                            fibraAreas = data.fibra || [];
+                            radioTorres = data.torres || [];
+                            radioCoverageData = data.radioTowersCoverage || [];
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Aviso ao carregar dados de cobertura:', err);
+                }
+            }
+
+            await loadCoverageDataset();
+
+            // 3. ELEMENTOS DA INTERFACE
+            const coverageInput = document.getElementById('coverage-input');
+            const coverageButton = document.getElementById('coverage-button');
+            const coverageResult = document.getElementById('coverage-result');
+            const locationBtn = document.getElementById('location-btn');
+
+            // Renderiza card de resultado com visual rico
+            function renderResultCard(type, data, locationName) {
+                const cleanLoc = locationName ? ` em <strong>${locationName}</strong>` : '';
+                const waBase = 'https://wa.me/5581998246777';
+
+                if (type === 'fibra') {
+                    const waMsg = encodeURIComponent(`Olá! Verifiquei que tenho cobertura de Fibra Óptica (${data.area || locationName}) e gostaria de contratar.`);
+                    coverageResult.innerHTML = `
+                        <div class="mt-4 p-5 rounded-2xl bg-white border-2 border-green-500 shadow-xl text-left animate-fadeIn">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-black rounded-full uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt text-green-600"></i> Fibra Óptica 100%
+                                </span>
+                            </div>
+                            <h4 class="text-xl font-extrabold text-green-700">🎉 Cobertura Disponível!</h4>
+                            <p class="text-gray-700 text-sm mt-1">Identificamos ultravelocidade de fibra óptica${cleanLoc}.</p>
+                            ${data.area ? `<p class="text-xs text-gray-500 font-semibold mt-1"><i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>Região: ${data.area}</p>` : ''}
+                            
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                                <a href="personalize.html" class="flex-1 text-center px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full text-sm transition-all shadow-md hover:scale-105 flex items-center justify-center gap-2">
+                                    <i class="fas fa-sliders"></i> Personalizar Meu Plano
+                                </a>
+                                <a href="${waBase}?text=${waMsg}" target="_blank" class="flex-1 text-center px-5 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-full text-sm transition-all shadow-md hover:scale-105 flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp text-lg"></i> Contratar via WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                } else if (type === 'radio') {
+                    const waMsg = encodeURIComponent(`Olá! Verifiquei que tenho cobertura via Rádio (${data.tower || locationName}) e gostaria de contratar.`);
+                    coverageResult.innerHTML = `
+                        <div class="mt-4 p-5 rounded-2xl bg-white border-2 border-blue-500 shadow-xl text-left animate-fadeIn">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-black rounded-full uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-tower-broadcast text-blue-600"></i> Cobertura via Rádio
+                                </span>
+                            </div>
+                            <h4 class="text-xl font-extrabold text-blue-700">📡 Cobertura Disponível!</h4>
+                            <p class="text-gray-700 text-sm mt-1">Temos sinal de rádio de alta performance${cleanLoc}.</p>
+                            ${data.tower ? `<p class="text-xs text-gray-600 font-semibold mt-1"><i class="fa-solid fa-satellite-dish text-blue-500 mr-1"></i>Torre: <strong>${data.tower}</strong> ${data.distanceKm ? `(~${data.distanceKm} km de distância)` : ''}</p>` : ''}
+                            
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                                <a href="personalize.html" class="flex-1 text-center px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full text-sm transition-all shadow-md hover:scale-105 flex items-center justify-center gap-2">
+                                    <i class="fas fa-sliders"></i> Ver Planos Disponíveis
+                                </a>
+                                <a href="${waBase}?text=${waMsg}" target="_blank" class="flex-1 text-center px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full text-sm transition-all shadow-md hover:scale-105 flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp text-lg"></i> Contratar via WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const waMsg = encodeURIComponent(`Olá! Gostaria de solicitar um estudo de viabilidade técnica para meu endereço: ${locationName || 'minha localização'}.`);
+                    coverageResult.innerHTML = `
+                        <div class="mt-4 p-5 rounded-2xl bg-white border-2 border-amber-400 shadow-xl text-left animate-fadeIn">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-black rounded-full uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-clock text-amber-600"></i> Em Análise de Expansão
+                                </span>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-gray-800">Localização em Análise de Expansão</h4>
+                            <p class="text-gray-600 text-sm mt-1">Ainda não identificamos sinal direto automático nesta coordenada exata, mas nossa rede está sempre expandindo.</p>
+                            ${data.nearestTower ? `<p class="text-xs text-gray-500 mt-1">Torre mais próxima: <strong>${data.nearestTower}</strong> (~${data.nearestDistanceKm} km).</p>` : ''}
+                            
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                                <a href="${waBase}?text=${waMsg}" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full text-sm transition-all shadow-md hover:scale-105">
+                                    <i class="fab fa-whatsapp text-lg"></i> Solicitar Estudo de Viabilidade
+                                </a>
+                                <a href="personalize.html" class="flex-1 text-center px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold rounded-full text-sm transition-all shadow-sm flex items-center justify-center gap-2">
+                                    <i class="fas fa-sliders"></i> Conhecer os Planos
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            // 4. VERIFICAÇÃO LOCAL E BACKEND
+            async function evaluateCoverage(lat, lng, queryName) {
+                coverageResult.innerHTML = '<div class="mt-4 p-4 bg-white/80 rounded-xl text-gray-600 font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-spinner fa-spin text-orange-500"></i> Consultando zonas de cobertura...</div>';
+
+                // Consulta o endpoint oficial de cobertura
+                try {
+                    const checkUrl = isNaN(lat) || isNaN(lng)
+                        ? `${API_URL}/check?query=${encodeURIComponent(queryName)}`
+                        : `${API_URL}/check?lat=${lat}&lng=${lng}&query=${encodeURIComponent(queryName || '')}`;
+                    
+                    const res = await fetch(checkUrl).catch(() => null);
+                    if (res && res.ok) {
+                        const resData = await res.json();
+                        if (resData.success) {
+                            if (resData.covered) {
+                                renderResultCard(resData.type, resData, queryName || resData.area || resData.tower);
+                            } else {
+                                renderResultCard('none', resData, queryName);
+                            }
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Fallback para cálculo frontend:', e);
+                }
+
+                // Fallback: cálculo no frontend com dados carregados
+                if (!isNaN(lat) && !isNaN(lng)) {
+                    const pt = [lat, lng];
+
+                    // 1. Checa polígonos de Fibra
+                    for (const area of fibraAreas) {
+                        if (Array.isArray(area.coordenadas) && area.coordenadas.length >= 3) {
+                            if (isPointInPolygon(pt, area.coordenadas)) {
+                                renderResultCard('fibra', { area: area.nome, planos: area.planos, infoAdicional: area.infoAdicional }, queryName || area.nome);
+                                return;
+                            }
+                        }
+                    }
+
+                    // 2. Checa anéis de Rádio (cobertura calculada)
+                    for (const tower of radioCoverageData) {
+                        const ring = tower.rings && tower.rings.cobertura;
+                        if (ring && Array.isArray(ring.outer) && ring.outer.length >= 3) {
+                            if (isPointInPolygon(pt, ring.outer)) {
+                                const d = (getDistanceMeters(lat, lng, tower.latitude, tower.longitude) / 1000).toFixed(1);
+                                renderResultCard('radio', { tower: tower.nome, distanceKm: d }, queryName || tower.nome);
+                                return;
+                            }
+                        }
+                    }
+
+                    // 3. Proximidade de torre
+                    let nearestT = null;
+                    let minD = Infinity;
+                    for (const t of radioTorres) {
+                        const d = getDistanceMeters(lat, lng, t.latitude, t.longitude);
+                        if (d < minD) {
+                            minD = d;
+                            nearestT = t;
+                        }
+                    }
+
+                    if (nearestT && minD <= (nearestT.raio_maximo || 5000)) {
+                        const dKm = (minD / 1000).toFixed(1);
+                        renderResultCard('radio', { tower: nearestT.nome, distanceKm: dKm }, queryName || nearestT.nome);
+                        return;
+                    }
+
+                    renderResultCard('none', { nearestTower: nearestT ? nearestT.nome : null, nearestDistanceKm: (minD / 1000).toFixed(1) }, queryName);
+                    return;
+                }
+
+                // Fallback por texto
+                if (queryName) {
+                    const normQ = queryName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    const matchedF = fibraAreas.find(a => {
+                        const n = (a.nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                        return normQ.includes(n) || n.includes(normQ);
+                    });
+                    if (matchedF) {
+                        renderResultCard('fibra', { area: matchedF.nome, planos: matchedF.planos, infoAdicional: matchedF.infoAdicional }, queryName);
+                        return;
+                    }
+
+                    const matchedT = radioTorres.find(t => {
+                        const n = (t.nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                        return normQ.includes(n) || n.includes(normQ);
+                    });
+                    if (matchedT) {
+                        renderResultCard('radio', { tower: matchedT.nome }, queryName);
+                        return;
+                    }
+                }
+
+                renderResultCard('none', {}, queryName);
+            }
+
+            // 5. MARCADOR NO MAPA
+            function placeSearchMarker(lat, lng, popupText) {
+                if (searchMarker) {
+                    map.removeLayer(searchMarker);
+                }
+
+                const customPin = L.divIcon({
+                    html: `<div style="background:#EA580C; width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:3px solid white; box-shadow:0 3px 8px rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center;">
+                            <i class="fa-solid fa-location-dot" style="transform:rotate(45deg); color:white; font-size:14px;"></i>
+                           </div>`,
+                    className: 'custom-search-pin',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 30]
+                });
+
+                searchMarker = L.marker([lat, lng], { icon: customPin }).addTo(map);
+                searchMarker.bindPopup(`<strong>Local Selecionado:</strong><br>${popupText || 'Endereço pesquisado'}`).openPopup();
+                map.setView([lat, lng], 14, { animate: true });
+            }
+
+            // 6. BUSCA POR TEXTO / GEOCODING
+            async function handleSearch(query) {
+                if (!query) {
+                    coverageResult.innerHTML = '<div class="mt-3 text-sm text-gray-500">Por favor, digite o nome de um bairro, cidade ou endereço.</div>';
+                    return;
+                }
+
+                // Verifica se o usuário digitou coordenadas diretas (ex: -8.489, -36.237)
+                const coordMatch = query.match(/^([-+]?\d{1,2}\.\d+)\s*,\s*([-+]?\d{1,3}\.\d+)$/);
+                if (coordMatch) {
+                    const lat = parseFloat(coordMatch[1]);
+                    const lng = parseFloat(coordMatch[2]);
+                    placeSearchMarker(lat, lng, `Coordenadas: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+                    await evaluateCoverage(lat, lng, `Ponto (${lat.toFixed(4)}, ${lng.toFixed(4)})`);
+                    return;
+                }
+
+                coverageResult.innerHTML = '<div class="mt-4 p-4 bg-white/80 rounded-xl text-gray-600 font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-spinner fa-spin text-orange-500"></i> Localizando endereço...</div>';
+
+                try {
+                    // Busca no Nominatim focando em Pernambuco / Brasil
+                    const qEncoded = encodeURIComponent(`${query}, Pernambuco, Brasil`);
+                    const geoRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${qEncoded}&limit=1`, {
+                        headers: { 'User-Agent': 'ObjetivoFibraPortal/2.0' }
+                    });
+
+                    if (geoRes && geoRes.ok) {
+                        const geoData = await geoRes.json();
+                        if (geoData && geoData.length > 0) {
+                            const lat = parseFloat(geoData[0].lat);
+                            const lng = parseFloat(geoData[0].lon);
+                            const dispName = geoData[0].display_name || query;
+
+                            placeSearchMarker(lat, lng, query);
+                            await evaluateCoverage(lat, lng, query);
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Geocoding falhou, avaliando busca textual direta:', e);
+                }
+
+                // Fallback para busca textual direta
+                await evaluateCoverage(NaN, NaN, query);
+            }
+
+            // 7. EVENTOS
+            coverageButton.addEventListener('click', () => {
+                handleSearch(coverageInput.value.trim());
+            });
+
+            coverageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleSearch(coverageInput.value.trim());
+                }
+            });
+
+            // Clique no mapa: permite ao usuário clicar diretamente onde mora
+            map.on('click', async (e) => {
+                const lat = e.latlng.lat;
+                const lng = e.latlng.lng;
+                coverageInput.value = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                placeSearchMarker(lat, lng, `Ponto no Mapa: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+                await evaluateCoverage(lat, lng, `Ponto selecionado no mapa`);
+            });
+
+            // 8. BOTÃO MINHA LOCALIZAÇÃO (GPS)
+            locationBtn.addEventListener('click', function () {
+                if (!navigator.geolocation) {
+                    alert('Seu navegador não suporta geolocalização.');
+                    return;
+                }
+
+                locationBtn.classList.add('loading');
+                locationBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Localizando...</span>';
+
+                navigator.geolocation.getCurrentPosition(
+                    async function (position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+
+                        locationBtn.classList.remove('loading');
+                        locationBtn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i><span>Minha Localização</span>';
+
+                        coverageInput.value = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                        placeSearchMarker(lat, lng, 'Sua Localização Atual (GPS)');
+                        await evaluateCoverage(lat, lng, 'Sua Localização Atual');
+                    },
+                    function (error) {
+                        locationBtn.classList.remove('loading');
+                        locationBtn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i><span>Minha Localização</span>';
+                        alert('Não foi possível obter sua localização automática. Digite seu bairro ou cidade acima.');
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+            });
+        });
+    </script>
+
+    <!-- Script do Menu Mobile -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Fechar menu ao clicar em um link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+    </script>
+
+</body>
+</html>

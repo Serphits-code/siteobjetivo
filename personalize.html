@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalize seu Plano | Objetivo Fibra</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .bg-gradient-custom {
+            background-image: linear-gradient(120deg, #EA580C, #F97316, #FB923C);
+        }
+        .plan-card {
+            transition: all 0.3s ease;
+        }
+        .plan-card:hover {
+            transform: translateY(-8px);
+        }
+        .plan-card.selected {
+            border-color: #EA580C !important;
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.3), 0 10px 40px rgba(234, 88, 12, 0.3);
+        }
+        .app-card {
+            transition: all 0.3s ease;
+        }
+        .app-card:hover {
+            transform: translateY(-5px);
+        }
+        .app-card.selected {
+            border-color: #EA580C !important;
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
+        }
+        .app-card.selected .check-badge {
+            display: flex;
+        }
+        .step-circle {
+            transition: all 0.3s ease;
+        }
+        .step-circle.active {
+            background: linear-gradient(120deg, #EA580C, #F97316);
+            color: white;
+        }
+        .step-circle.completed {
+            background: #10B981;
+            color: white;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.4s ease-out forwards;
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(234, 88, 12, 0); }
+        }
+        .pulse-border {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-gradient-custom text-white py-4 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold">
+                    <a href="index.html">
+                        <img src="imagens/Objetivo-Logo.png" alt="Logo da Objetivo Fibra" class="h-9 w-auto">
+                    </a>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium uppercase">
+                    <a href="index.html" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Início</a>
+                    <a href="index.html#planos" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Planos</a>
+                    <a href="apps.html" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Objetivo Play</a>
+                    <a href="personalize.html" class="text-orange-200 font-bold">Personalize</a>
+                    <a href="index.html#contato" class="hover:text-orange-200 transition-all duration-300 hover:scale-110">Contato</a>
+                </nav>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="tel:+5581998246777" class="flex items-center space-x-2 text-sm transition-transform duration-300 hover:scale-105">
+                        <div class="border-2 border-white rounded-full p-2 w-9 h-9 flex items-center justify-center">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="font-light text-xs uppercase">Ligue agora</span>
+                            <span class="block font-bold">(81) 9 9824-6777</span>
+                        </div>
+                    </a>
+                    <a href="portal.html" class="flex items-center space-x-2 border-2 border-white rounded-full px-4 py-2 text-sm font-bold uppercase hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                        <i class="fa-solid fa-user mr-2"></i>
+                        <span>Área do Cliente</span>
+                    </a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menu Mobile -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white/10 backdrop-blur-md rounded-lg mt-4 p-4">
+                <nav class="flex flex-col space-y-4 text-center">
+                    <a href="index.html" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Início</a>
+                    <a href="index.html#planos" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Planos</a>
+                    <a href="apps.html" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Objetivo Play</a>
+                    <a href="personalize.html" class="text-orange-200 font-bold py-2 bg-white/10 rounded-lg">Personalize</a>
+                    <a href="index.html#contato" class="text-white font-medium py-2 hover:bg-white/10 rounded-lg transition">Contato</a>
+                    <a href="portal.html" class="bg-white/20 text-white font-bold py-2 rounded-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user"></i>
+                        Área do Cliente
+                    </a>
+                    <hr class="border-white/20">
+                    <a href="tel:+5581998246777" class="text-white font-bold py-2 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        (81) 9 9824-6777
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-gradient-custom text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl lg:text-5xl font-extrabold mb-4">Personalize seu Plano</h1>
+            <p class="text-xl text-orange-100 max-w-2xl mx-auto">Monte o plano perfeito para você em apenas 3 passos</p>
+        </div>
+    </section>
+
+    <!-- Progress Steps -->
+    <div class="bg-white py-6 shadow-sm sticky top-16 z-40">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-2 md:gap-4 flex-wrap">
+                <div class="flex items-center gap-2 md:gap-3">
+                    <div id="step1-circle" class="step-circle active w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-sm md:text-lg bg-gray-300 text-gray-600">1</div>
+                    <span id="step1-text" class="font-semibold text-orange-600 text-xs md:text-base hidden sm:inline">Velocidade</span>
+                </div>
+                <div class="w-8 md:w-16 h-1 bg-gray-300 rounded" id="step-connector-1"></div>
+                <div class="flex items-center gap-2 md:gap-3">
+                    <div id="step2-circle" class="step-circle w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-sm md:text-lg bg-gray-300 text-gray-600">2</div>
+                    <span id="step2-text" class="font-semibold text-gray-400 text-xs md:text-base hidden sm:inline">Apps</span>
+                </div>
+                <div class="w-8 md:w-16 h-1 bg-gray-300 rounded" id="step-connector-2"></div>
+                <div class="flex items-center gap-2 md:gap-3">
+                    <div id="step3-circle" class="step-circle w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-sm md:text-lg bg-gray-300 text-gray-600">3</div>
+                    <span id="step3-text" class="font-semibold text-gray-400 text-xs md:text-base hidden sm:inline">Dados</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Steps Content -->
+                <div class="lg:col-span-2">
+                    
+                    <!-- Step 1: Choose Plan -->
+                    <div id="step1-content" class="animate-slide-in">
+                        <div class="text-center mb-10">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">Primeiro, vamos escolher a velocidade</h2>
+                            <p class="text-gray-600">Selecione o plano de internet ideal para você</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <!-- 50MB -->
+                            <div class="plan-card bg-white rounded-2xl shadow-lg p-5 cursor-pointer border-2 border-transparent hover:border-orange-300" onclick="selectPlan(this, 50, 'Plano Inicial', 50, 0, 0)">
+                                <div class="text-center mb-3">
+                                    <p class="text-sm text-gray-500">Plano Inicial</p>
+                                    <div class="text-4xl font-black text-gray-800">50<span class="text-xl">MB</span></div>
+                                </div>
+                                <ul class="space-y-1 mb-4 text-sm">
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-check text-orange-500 text-xs"></i>Instalação Grátis</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-wifi text-orange-500 text-xs"></i>Wi-Fi</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-tv text-orange-500 text-xs"></i>OTV App</li>
+                                </ul>
+                                <div class="text-center pt-3 border-t">
+                                    <div class="text-2xl font-black text-gray-800">R$ 50<span class="text-sm text-gray-500">/mês</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 100MB -->
+                            <div class="plan-card bg-white rounded-2xl shadow-lg p-5 cursor-pointer border-2 border-transparent hover:border-orange-300" onclick="selectPlan(this, 100, 'Plano Conectado', 60, 0, 0)">
+                                <div class="text-center mb-3">
+                                    <p class="text-sm text-gray-500">Plano Conectado</p>
+                                    <div class="text-4xl font-black text-gray-800">100<span class="text-xl">MB</span></div>
+                                </div>
+                                <ul class="space-y-1 mb-4 text-sm">
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-check text-orange-500 text-xs"></i>Instalação Grátis</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-wifi text-orange-500 text-xs"></i>Wi-Fi</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-tv text-orange-500 text-xs"></i>OTV App</li>
+                                </ul>
+                                <div class="text-center pt-3 border-t">
+                                    <div class="text-2xl font-black text-gray-800">R$ 60<span class="text-sm text-gray-500">/mês</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 200MB -->
+                            <div class="plan-card bg-white rounded-2xl shadow-lg p-5 cursor-pointer border-2 border-transparent hover:border-orange-300" onclick="selectPlan(this, 200, 'Plano Família', 70, 0, 0)">
+                                <div class="text-center mb-3">
+                                    <p class="text-sm text-gray-500">Plano Família</p>
+                                    <div class="text-4xl font-black text-gray-800">200<span class="text-xl">MB</span></div>
+                                </div>
+                                <ul class="space-y-1 mb-4 text-sm">
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-check text-orange-500 text-xs"></i>Instalação Grátis</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-wifi text-orange-500 text-xs"></i>Wi-Fi</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-tv text-orange-500 text-xs"></i>OTV App</li>
+                                </ul>
+                                <div class="text-center pt-3 border-t">
+                                    <div class="text-2xl font-black text-gray-800">R$ 70<span class="text-sm text-gray-500">/mês</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 400MB -->
+                            <div class="plan-card bg-white rounded-2xl shadow-lg p-5 cursor-pointer border-2 border-orange-200 hover:border-orange-400" onclick="selectPlan(this, 400, 'Plano Básico', 85, 0, 1)">
+                                <div class="text-center mb-3">
+                                    <p class="text-sm text-gray-500">Plano Básico</p>
+                                    <div class="text-4xl font-black text-gray-800">400<span class="text-xl">MB</span></div>
+                                </div>
+                                <ul class="space-y-1 mb-4 text-sm">
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-check text-orange-500 text-xs"></i>Instalação Grátis</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-wifi text-orange-500 text-xs"></i>Wi-Fi</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-tv text-orange-500 text-xs"></i>OTV App</li>
+                                    <li class="flex items-center gap-2 text-orange-600 font-medium"><i class="fa-solid fa-gift text-orange-500 text-xs"></i>1 App Standard Grátis</li>
+                                </ul>
+                                <div class="text-center pt-3 border-t">
+                                    <div class="text-2xl font-black text-gray-800">R$ 85<span class="text-sm text-gray-500">/mês</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 600MB -->
+                            <div class="plan-card bg-gradient-to-br from-orange-50 to-white rounded-2xl shadow-lg p-5 cursor-pointer border-2 border-orange-300 hover:border-orange-500 relative" onclick="selectPlan(this, 600, 'Plano Streaming', 110, 1, 0)">
+                                <span class="absolute -top-2 right-3 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">RECOMENDADO</span>
+                                <div class="text-center mb-3">
+                                    <p class="text-sm text-gray-500">Plano Streaming</p>
+                                    <div class="text-4xl font-black text-gray-800">600<span class="text-xl">MB</span></div>
+                                </div>
+                                <ul class="space-y-1 mb-4 text-sm">
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-check text-orange-500 text-xs"></i>Instalação Grátis</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-wifi text-orange-500 text-xs"></i>Wi-Fi 6</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-tv text-orange-500 text-xs"></i>OTV App</li>
+                                    <li class="flex items-center gap-2 text-orange-600 font-medium"><i class="fa-solid fa-crown text-orange-500 text-xs"></i>1 App Premium Grátis</li>
+                                </ul>
+                                <div class="text-center pt-3 border-t">
+                                    <div class="text-2xl font-black text-gray-800">R$ 110<span class="text-sm text-gray-500">/mês</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 800MB -->
+                            <div class="plan-card bg-gradient-to-br from-orange-100 to-orange-50 rounded-2xl shadow-lg p-5 cursor-pointer border-2 border-orange-400 hover:border-orange-600 relative" onclick="selectPlan(this, 800, 'Plano Gaming', 140, 1, 1)">
+                                <span class="absolute -top-2 right-3 bg-gradient-to-r from-orange-600 to-red-600 text-white text-xs font-bold px-2 py-1 rounded-full">PREMIUM</span>
+                                <div class="text-center mb-3">
+                                    <p class="text-sm text-gray-500">Plano Gaming</p>
+                                    <div class="text-4xl font-black text-gray-800">800<span class="text-xl">MB</span></div>
+                                </div>
+                                <ul class="space-y-1 mb-4 text-sm">
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-check text-orange-500 text-xs"></i>Instalação Grátis</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-wifi text-orange-500 text-xs"></i>Wi-Fi 6</li>
+                                    <li class="flex items-center gap-2 text-gray-600"><i class="fa-solid fa-tv text-orange-500 text-xs"></i>OTV App</li>
+                                    <li class="flex items-center gap-2 text-orange-600 font-medium"><i class="fa-solid fa-crown text-orange-500 text-xs"></i>1 Premium + 1 Standard</li>
+                                </ul>
+                                <div class="text-center pt-3 border-t">
+                                    <div class="text-2xl font-black text-gray-800">R$ 140<span class="text-sm text-gray-500">/mês</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Choose Apps -->
+                    <div id="step2-content" class="hidden">
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">Agora vamos escolher os seus apps</h2>
+                            <p class="text-gray-600">Clique para selecionar os aplicativos do seu plano</p>
+                            <div id="free-apps-badge" class="hidden mt-4 inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full font-semibold">
+                                <i class="fa-solid fa-gift"></i>
+                                <span id="free-apps-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Premium Apps -->
+                        <div class="mb-10">
+                            <div class="flex items-center gap-3 mb-5">
+                                <i class="fa-solid fa-crown text-orange-600 text-xl"></i>
+                                <h3 class="text-xl font-bold text-gray-800">Objetivo Play Premium</h3>
+                                <span class="text-sm text-white bg-orange-500 px-3 py-1 rounded-full">R$ 30/cada</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="premium-apps-grid"></div>
+                        </div>
+
+                        <!-- Standard Apps -->
+                        <div class="mb-10">
+                            <div class="flex items-center gap-3 mb-5">
+                                <i class="fa-solid fa-star text-orange-600 text-xl"></i>
+                                <h3 class="text-xl font-bold text-gray-800">Objetivo Play Standard</h3>
+                                <span class="text-sm text-white bg-orange-500 px-3 py-1 rounded-full">R$ 10/cada</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="standard-apps-grid"></div>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="flex gap-4 mt-8">
+                            <button onclick="goToStep(1)" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-4 rounded-xl transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-2"></i>Voltar
+                            </button>
+                            <button onclick="goToStep(3)" class="flex-1 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl">
+                                Continuar<i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Customer Info -->
+                    <div id="step3-content" class="hidden">
+                        <div class="text-center mb-10">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">Por fim, seus dados</h2>
+                            <p class="text-gray-600">Preencha suas informações para finalizar o pedido</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                            <form id="customer-form" class="space-y-6">
+                                <!-- Nome Completo -->
+                                <div>
+                                    <label for="customer-name" class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fa-solid fa-user text-orange-500 mr-2"></i>Nome Completo
+                                    </label>
+                                    <input type="text" id="customer-name" name="name" required
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:outline-none transition-colors"
+                                        placeholder="Digite seu nome completo">
+                                </div>
+
+                                <!-- CPF -->
+                                <div>
+                                    <label for="customer-cpf" class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fa-solid fa-id-card text-orange-500 mr-2"></i>CPF
+                                    </label>
+                                    <input type="text" id="customer-cpf" name="cpf" required
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:outline-none transition-colors"
+                                        placeholder="000.000.000-00" maxlength="14">
+                                </div>
+
+                                <!-- Telefone -->
+                                <div>
+                                    <label for="customer-phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fa-solid fa-phone text-orange-500 mr-2"></i>Telefone/WhatsApp
+                                    </label>
+                                    <input type="tel" id="customer-phone" name="phone" required
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:outline-none transition-colors"
+                                        placeholder="(00) 0 0000-0000" maxlength="16">
+                                </div>
+
+                                <!-- Endereço -->
+                                <div>
+                                    <label for="customer-address" class="block text-sm font-semibold text-gray-700 mb-2">
+                                        <i class="fa-solid fa-location-dot text-orange-500 mr-2"></i>Endereço Completo
+                                    </label>
+                                    <input type="text" id="customer-address" name="address" required
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:outline-none transition-colors"
+                                        placeholder="Rua, Número, Bairro">
+                                </div>
+
+                                <!-- Cidade -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="customer-city" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            <i class="fa-solid fa-city text-orange-500 mr-2"></i>Cidade
+                                        </label>
+                                        <input type="text" id="customer-city" name="city" required
+                                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:outline-none transition-colors"
+                                            placeholder="Sua cidade">
+                                    </div>
+                                    <div>
+                                        <label for="customer-complement" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            <i class="fa-solid fa-building text-orange-500 mr-2"></i>Complemento
+                                        </label>
+                                        <input type="text" id="customer-complement" name="complement"
+                                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:outline-none transition-colors"
+                                            placeholder="Apto, Bloco (opcional)">
+                                    </div>
+                                </div>
+                            </form>
+
+                            <!-- Order Summary in Step 3 -->
+                            <div class="mt-8 p-5 bg-orange-50 rounded-xl border-2 border-orange-200">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                                    <i class="fa-solid fa-receipt text-orange-500"></i>
+                                    Resumo do seu pedido
+                                </h4>
+                                <div id="step3-summary" class="space-y-3 text-sm">
+                                    <!-- Will be populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="flex gap-4 mt-8">
+                            <button onclick="goToStep(2)" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-4 rounded-xl transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-2"></i>Voltar
+                            </button>
+                            <button onclick="finalizePlan()" class="flex-1 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl">
+                                <i class="fa-brands fa-whatsapp mr-2"></i>Enviar Pedido
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 sticky top-36 border-2 border-orange-100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-shopping-cart text-orange-500"></i>
+                            Resumo do Pedido
+                        </h3>
+
+                        <!-- Plan -->
+                        <div id="summary-plan" class="pb-4 border-b border-gray-200 mb-4">
+                            <p class="text-sm text-gray-500 mb-1">Plano de Internet</p>
+                            <p class="text-gray-400 italic text-sm">Selecione um plano</p>
+                        </div>
+
+                        <!-- Apps -->
+                        <div id="summary-apps" class="pb-4 border-b border-gray-200 mb-4">
+                            <p class="text-sm text-gray-500 mb-2">Aplicativos</p>
+                            <div id="selected-apps-list">
+                                <p class="text-gray-400 italic text-sm">Nenhum app selecionado</p>
+                            </div>
+                        </div>
+
+                        <!-- Prices -->
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Plano:</span>
+                                <span id="price-plan" class="font-semibold">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Apps adicionais:</span>
+                                <span id="price-apps" class="font-semibold">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between pt-3 border-t border-orange-200 mt-3">
+                                <span class="text-lg font-bold text-gray-800">Total:</span>
+                                <span id="price-total" class="text-2xl font-black text-orange-600">R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Info Modal -->
+    <div id="appModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4" onclick="closeModal(event)">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
+            <div class="bg-gradient-to-r from-orange-500 to-red-600 text-white p-5 rounded-t-2xl flex justify-between items-center">
+                <h3 id="modalTitle" class="text-xl font-bold"></h3>
+                <button onclick="closeModal()" class="text-white hover:text-gray-200"><i class="fa-solid fa-times text-2xl"></i></button>
+            </div>
+            <div class="p-6">
+                <div class="flex gap-4 mb-4">
+                    <img id="modalIcon" src="" alt="" class="w-20 h-20 object-contain">
+                    <div>
+                        <p id="modalDescription" class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+                <div id="modalFeatures"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>© 2025 Objetivo Fibra - Desenvolvido por <a href="#" class="text-orange-500 font-bold">Almeida Estudios</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Apps Data
+        const appsData = {
+            'disney': { name: 'Disney+', icon: 'imagens/objprm/Playpremium_0005_Disney+.png', category: 'premium', description: 'Acesso ilimitado ao catálogo completo do Disney+, incluindo filmes, séries e conteúdo exclusivo da Disney, Pixar, Marvel, Star Wars e National Geographic.', features: ['Catálogo completo de filmes e séries', 'Conteúdo exclusivo Marvel e Star Wars', 'Animações Pixar e Disney', 'Qualidade 4K Ultra HD', 'Até 4 telas simultâneas'] },
+            'hbo': { name: 'HBO Max', icon: 'imagens/objprm/Playpremium_0004_HBO.png', category: 'premium', description: 'Streamings de filmes, séries e produções originais HBO Max.', features: ['Séries originais HBO', 'Filmes blockbusters', 'Conteúdo Warner Bros', 'DC Comics e universo DC', 'Qualidade HD e 4K'] },
+            'queima': { name: 'Queima Diária', icon: 'imagens/objprm/Playpremium_0003_QueimaDiaria.png', category: 'premium', description: 'Plataforma de fitness com treinos diários personalizados.', features: ['Treinos personalizados diários', 'Programas de emagrecimento', 'Acompanhamento nutricional', 'Vídeos em alta qualidade'] },
+            'kaspersky': { name: 'Kaspersky Premium', icon: 'imagens/objprm/Playpremium_0002_kaspersky.png', category: 'premium', description: 'Proteção completa premium para seus dispositivos.', features: ['Proteção antivírus avançada', 'Anti-ransomware e anti-phishing', 'VPN ilimitado', 'Proteção para até 5 dispositivos'] },
+            'zen': { name: 'Zen', icon: 'imagens/objprm/Playpremium_0001_Zen.png', category: 'premium', description: 'Aplicativo de meditação e bem-estar.', features: ['Meditações guiadas', 'Programas anti-estresse', 'Sons relaxantes para dormir', 'Cursos de mindfulness'] },
+            'smart': { name: 'SMART Content', icon: 'imagens/objprm/Playpremium_0000_SMARTcontent.png', category: 'premium', description: 'Plataforma educacional com cursos e palestras.', features: ['Cursos online certificados', 'Palestras com especialistas', 'Certificados digitais', 'Acesso ilimitado ao catálogo'] },
+            'roteador': { name: 'Roteador Mesh', icon: 'imagens/Roteador.png', category: 'premium', description: 'Roteador Mesh para cobertura Wi-Fi completa em toda a sua casa.', features: ['Cobertura Wi-Fi em toda a casa', 'Elimina pontos cegos de sinal', 'Conexão estável em todos os cômodos', 'Tecnologia Mesh inteligente'] },
+            'deezer': { name: 'Deezer', icon: 'imagens/objstd/standard_0015_Deezer.png', category: 'standard', description: 'Streaming de música com milhões de faixas.', features: ['Mais de 90 milhões de músicas', 'Playlists personalizadas', 'Modo offline', 'Sem anúncios'] },
+            'exitlag': { name: 'ExitLag', icon: 'imagens/objstd/standard_0014_Exitlag.png', category: 'standard', description: 'Otimizador de conexão para jogos online.', features: ['Redução de ping e lag', 'Suporte a mais de 1000 jogos', 'Proteção contra DDoS'] },
+            'socialcomics': { name: 'Social Comics', icon: 'imagens/objstd/standard_0013_SocialComics.png', category: 'standard', description: 'Biblioteca digital de quadrinhos e graphic novels.', features: ['Milhares de quadrinhos digitais', 'HQs nacionais e internacionais', 'Leitura offline'] },
+            'playkids': { name: 'Playkids', icon: 'imagens/objstd/standard_0012_Playkids.png', category: 'standard', description: 'Entretenimento educativo infantil.', features: ['Conteúdo educativo para crianças', 'Jogos interativos', 'Ambiente 100% seguro'] },
+            'skylight': { name: 'Skylight', icon: 'imagens/objstd/standard_0011_Skylight.png', category: 'standard', description: 'Organização pessoal e produtividade.', features: ['Gestão de tarefas', 'Calendário integrado', 'Lembretes inteligentes'] },
+            'kasperskybasic': { name: 'Kaspersky Básico', icon: 'imagens/objstd/standard_0010_Kasperslybasico.png', category: 'standard', description: 'Proteção essencial antivírus.', features: ['Antivírus em tempo real', 'Proteção contra malware', 'Navegação segura'] },
+            'look': { name: 'Look', icon: 'imagens/objstd/standard_0009_Look.png', category: 'standard', description: 'Plataforma de beleza e bem-estar.', features: ['Tutoriais de beleza', 'Dicas de maquiagem', 'Consultoria de estilo'] },
+            'ubook': { name: 'Ubook Plus', icon: 'imagens/objstd/standard_0008_UbookPlus.png', category: 'standard', description: 'Biblioteca digital de audiobooks.', features: ['Milhares de audiobooks', 'Títulos best-sellers', 'Download para ouvir offline'] },
+            'estuda': { name: 'Estuda+', icon: 'imagens/objstd/standard_0007_Estuda+.png', category: 'standard', description: 'Plataforma educacional com videoaulas.', features: ['Videoaulas de todas as matérias', 'Preparação para ENEM', 'Exercícios e simulados'] },
+            'fluid': { name: 'Fluid', icon: 'imagens/objstd/standard_0006_Fluid.png', category: 'standard', description: 'Aplicativo de hidratação e saúde.', features: ['Lembretes de hidratação', 'Metas personalizadas', 'Estatísticas e gráficos'] },
+            'playlist': { name: 'Playlist', icon: 'imagens/objstd/standard_0005_PLAYLIST.png', category: 'standard', description: 'Curadoria musical com playlists exclusivas.', features: ['Playlists curadas', 'Todos os estilos musicais', 'Atualização semanal'] },
+            'revistaria': { name: 'Revistaria', icon: 'imagens/objstd/standard_0004_Revistaria.png', category: 'standard', description: 'Banca digital com revistas ilimitadas.', features: ['Centenas de revistas digitais', 'Edições atualizadas', 'Leitura offline'] },
+            'kindle': { name: 'Kindle Pass', icon: 'imagens/objstd/standard_0003_KIDLE-PASS.png', category: 'standard', description: 'Catálogo rotativo de eBooks.', features: ['Milhares de eBooks', 'Best-sellers incluídos', 'Leitura em qualquer dispositivo'] },
+            'pequenosLeitores': { name: 'Pequenos Leitores', icon: 'imagens/objstd/standard_0002_PequenosLeitores.png', category: 'standard', description: 'Biblioteca digital infantil.', features: ['Livros infantis ilustrados', 'Histórias interativas', 'Narração de áudio'] },
+            'hub': { name: 'Hub Vantagens', icon: 'imagens/objstd/standard_0001_HUB-Vantagens.png', category: 'standard', description: 'Descontos e benefícios exclusivos.', features: ['Descontos em estabelecimentos', 'Cashback em compras', 'Cupons digitais'] },
+            'qnutri': { name: '+Qnutri', icon: 'imagens/objstd/standard_0000_+qnutri.png', category: 'standard', description: 'Nutrição com planos alimentares personalizados.', features: ['Planos alimentares personalizados', 'Receitas saudáveis', 'Contador de calorias'] }
+        };
+
+        // State
+        let selectedPlan = null;
+        let selectedApps = [];
+        let currentStep = 1;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderApps();
+        });
+
+        // Render Apps
+        function renderApps() {
+            const premiumGrid = document.getElementById('premium-apps-grid');
+            const standardGrid = document.getElementById('standard-apps-grid');
+
+            Object.keys(appsData).forEach(id => {
+                const app = appsData[id];
+                const card = `
+                    <div id="app-${id}" class="app-card bg-white rounded-xl p-4 shadow-md cursor-pointer border-2 border-transparent relative group" onclick="toggleApp('${id}')">
+                        <div class="check-badge hidden absolute -top-2 -right-2 w-6 h-6 bg-orange-500 rounded-full items-center justify-center">
+                            <i class="fa-solid fa-check text-white text-xs"></i>
+                        </div>
+                        <button onclick="showAppInfo('${id}', event)" class="absolute top-2 right-2 text-gray-400 hover:text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-info-circle"></i>
+                        </button>
+                        <div class="flex flex-col items-center">
+                            <img src="${app.icon}" alt="${app.name}" class="w-14 h-14 object-contain mb-2">
+                            <h4 class="text-sm font-bold text-gray-800 text-center">${app.name}</h4>
+                        </div>
+                    </div>
+                `;
+                if (app.category === 'premium') {
+                    premiumGrid.innerHTML += card;
+                } else {
+                    standardGrid.innerHTML += card;
+                }
+            });
+        }
+
+        // Select Plan
+        function selectPlan(element, speed, name, price, freePremium, freeStandard) {
+            document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+
+            selectedPlan = { speed, name, price, freePremium, freeStandard };
+            selectedApps = [];
+            
+            // Reset app selections
+            document.querySelectorAll('.app-card').forEach(c => c.classList.remove('selected'));
+
+            updateSummary();
+            updateFreeAppsBadge();
+
+            setTimeout(() => goToStep(2), 400);
+        }
+
+        // Toggle App
+        function toggleApp(appId) {
+            const card = document.getElementById(`app-${appId}`);
+            const app = appsData[appId];
+            const idx = selectedApps.findIndex(a => a.id === appId);
+
+            if (idx > -1) {
+                selectedApps.splice(idx, 1);
+                card.classList.remove('selected');
+            } else {
+                selectedApps.push({ id: appId, name: app.name, category: app.category, price: app.category === 'premium' ? 30 : 10 });
+                card.classList.add('selected');
+            }
+            updateSummary();
+        }
+
+        // Show App Info Modal
+        function showAppInfo(appId, event) {
+            event.stopPropagation();
+            const app = appsData[appId];
+            document.getElementById('modalTitle').textContent = app.name;
+            document.getElementById('modalIcon').src = app.icon;
+            document.getElementById('modalDescription').textContent = app.description;
+            
+            const featuresHtml = app.features.map(f => `<li class="flex items-center gap-2 text-sm text-gray-700"><i class="fa-solid fa-check-circle text-orange-500"></i>${f}</li>`).join('');
+            document.getElementById('modalFeatures').innerHTML = `<h4 class="font-bold text-gray-800 mb-2">Recursos</h4><ul class="space-y-2">${featuresHtml}</ul>`;
+            
+            document.getElementById('appModal').classList.remove('hidden');
+        }
+
+        function closeModal(event) {
+            if (!event || event.target === event.currentTarget) {
+                document.getElementById('appModal').classList.add('hidden');
+            }
+        }
+
+        // Update Summary
+        function updateSummary() {
+            const planDiv = document.getElementById('summary-plan');
+            const appsDiv = document.getElementById('selected-apps-list');
+
+            if (selectedPlan) {
+                planDiv.innerHTML = `<p class="text-sm text-gray-500 mb-1">Plano de Internet</p><p class="font-bold text-gray-800">${selectedPlan.name} - ${selectedPlan.speed}MB</p><p class="text-sm text-orange-600">R$ ${selectedPlan.price.toFixed(2)}/mês</p>`;
+            }
+
+            // Calculate free apps
+            let premiumApps = selectedApps.filter(a => a.category === 'premium');
+            let standardApps = selectedApps.filter(a => a.category === 'standard');
+            
+            let freePremiumCount = selectedPlan ? selectedPlan.freePremium : 0;
+            let freeStandardCount = selectedPlan ? selectedPlan.freeStandard : 0;
+
+            let appsCost = 0;
+            let appsHtml = '';
+
+            premiumApps.forEach((app, i) => {
+                const isFree = i < freePremiumCount;
+                if (!isFree) appsCost += 30;
+                appsHtml += `<div class="flex justify-between text-sm"><span>${app.name}</span><span class="${isFree ? 'text-green-600 font-medium' : ''}">${isFree ? 'Grátis' : 'R$ 30'}</span></div>`;
+            });
+
+            standardApps.forEach((app, i) => {
+                const isFree = i < freeStandardCount;
+                if (!isFree) appsCost += 10;
+                appsHtml += `<div class="flex justify-between text-sm"><span>${app.name}</span><span class="${isFree ? 'text-green-600 font-medium' : ''}">${isFree ? 'Grátis' : 'R$ 10'}</span></div>`;
+            });
+
+            appsDiv.innerHTML = appsHtml || '<p class="text-gray-400 italic text-sm">Nenhum app selecionado</p>';
+
+            const planPrice = selectedPlan ? selectedPlan.price : 0;
+            document.getElementById('price-plan').textContent = `R$ ${planPrice.toFixed(2)}`;
+            document.getElementById('price-apps').textContent = `R$ ${appsCost.toFixed(2)}`;
+            document.getElementById('price-total').textContent = `R$ ${(planPrice + appsCost).toFixed(2)}`;
+        }
+
+        // Update Free Apps Badge
+        function updateFreeAppsBadge() {
+            const badge = document.getElementById('free-apps-badge');
+            const text = document.getElementById('free-apps-text');
+            
+            if (!selectedPlan) {
+                badge.classList.add('hidden');
+                return;
+            }
+
+            let msg = [];
+            if (selectedPlan.freePremium > 0) msg.push(`${selectedPlan.freePremium} Premium grátis`);
+            if (selectedPlan.freeStandard > 0) msg.push(`${selectedPlan.freeStandard} Standard grátis`);
+
+            if (msg.length > 0) {
+                text.textContent = `Você tem direito a: ${msg.join(' + ')}`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Navigate Steps
+        function goToStep(step) {
+            if (step === 2 && !selectedPlan) {
+                alert('Por favor, selecione um plano primeiro!');
+                return;
+            }
+            if (step === 3 && !selectedPlan) {
+                alert('Por favor, selecione um plano primeiro!');
+                return;
+            }
+
+            currentStep = step;
+            const step1 = document.getElementById('step1-content');
+            const step2 = document.getElementById('step2-content');
+            const step3 = document.getElementById('step3-content');
+            const circle1 = document.getElementById('step1-circle');
+            const circle2 = document.getElementById('step2-circle');
+            const circle3 = document.getElementById('step3-circle');
+            const text1 = document.getElementById('step1-text');
+            const text2 = document.getElementById('step2-text');
+            const text3 = document.getElementById('step3-text');
+            const connector1 = document.getElementById('step-connector-1');
+            const connector2 = document.getElementById('step-connector-2');
+
+            // Hide all steps
+            step1.classList.add('hidden');
+            step2.classList.add('hidden');
+            step3.classList.add('hidden');
+
+            // Reset circles
+            const baseCircle = 'step-circle w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-sm md:text-lg';
+            
+            if (step === 1) {
+                step1.classList.remove('hidden');
+                circle1.className = baseCircle + ' active';
+                circle1.innerHTML = '1';
+                circle2.className = baseCircle + ' bg-gray-300 text-gray-600';
+                circle2.innerHTML = '2';
+                circle3.className = baseCircle + ' bg-gray-300 text-gray-600';
+                circle3.innerHTML = '3';
+                text1.className = 'font-semibold text-orange-600 text-xs md:text-base hidden sm:inline';
+                text2.className = 'font-semibold text-gray-400 text-xs md:text-base hidden sm:inline';
+                text3.className = 'font-semibold text-gray-400 text-xs md:text-base hidden sm:inline';
+                connector1.className = 'w-8 md:w-16 h-1 bg-gray-300 rounded';
+                connector2.className = 'w-8 md:w-16 h-1 bg-gray-300 rounded';
+            } else if (step === 2) {
+                step2.classList.remove('hidden');
+                step2.classList.add('animate-slide-in');
+                circle1.className = baseCircle + ' completed';
+                circle1.innerHTML = '<i class="fa-solid fa-check"></i>';
+                circle2.className = baseCircle + ' active';
+                circle2.innerHTML = '2';
+                circle3.className = baseCircle + ' bg-gray-300 text-gray-600';
+                circle3.innerHTML = '3';
+                text1.className = 'font-semibold text-green-600 text-xs md:text-base hidden sm:inline';
+                text2.className = 'font-semibold text-orange-600 text-xs md:text-base hidden sm:inline';
+                text3.className = 'font-semibold text-gray-400 text-xs md:text-base hidden sm:inline';
+                connector1.className = 'w-8 md:w-16 h-1 bg-green-500 rounded';
+                connector2.className = 'w-8 md:w-16 h-1 bg-gray-300 rounded';
+            } else if (step === 3) {
+                step3.classList.remove('hidden');
+                step3.classList.add('animate-slide-in');
+                updateStep3Summary();
+                circle1.className = baseCircle + ' completed';
+                circle1.innerHTML = '<i class="fa-solid fa-check"></i>';
+                circle2.className = baseCircle + ' completed';
+                circle2.innerHTML = '<i class="fa-solid fa-check"></i>';
+                circle3.className = baseCircle + ' active';
+                circle3.innerHTML = '3';
+                text1.className = 'font-semibold text-green-600 text-xs md:text-base hidden sm:inline';
+                text2.className = 'font-semibold text-green-600 text-xs md:text-base hidden sm:inline';
+                text3.className = 'font-semibold text-orange-600 text-xs md:text-base hidden sm:inline';
+                connector1.className = 'w-8 md:w-16 h-1 bg-green-500 rounded';
+                connector2.className = 'w-8 md:w-16 h-1 bg-green-500 rounded';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update Step 3 Summary
+        function updateStep3Summary() {
+            const summaryDiv = document.getElementById('step3-summary');
+            const total = parseFloat(document.getElementById('price-total').textContent.replace('R$ ', '').replace(',', '.'));
+            
+            let html = `
+                <div class="flex justify-between items-center pb-2 border-b border-orange-200">
+                    <span class="text-gray-600">Plano:</span>
+                    <span class="font-bold text-gray-800">${selectedPlan.name} - ${selectedPlan.speed}MB</span>
+                </div>
+                <div class="flex justify-between items-center pb-2 border-b border-orange-200">
+                    <span class="text-gray-600">Mensalidade do plano:</span>
+                    <span class="font-semibold">R$ ${selectedPlan.price.toFixed(2)}</span>
+                </div>
+            `;
+
+            if (selectedApps.length > 0) {
+                html += `<div class="pb-2 border-b border-orange-200"><span class="text-gray-600">Apps selecionados:</span><ul class="mt-1 space-y-1">`;
+                selectedApps.forEach(app => {
+                    html += `<li class="flex justify-between text-sm"><span>• ${app.name}</span></li>`;
+                });
+                html += `</ul></div>`;
+            }
+
+            html += `
+                <div class="flex justify-between items-center pt-2">
+                    <span class="text-lg font-bold text-gray-800">TOTAL MENSAL:</span>
+                    <span class="text-2xl font-black text-orange-600">R$ ${total.toFixed(2)}</span>
+                </div>
+            `;
+
+            summaryDiv.innerHTML = html;
+        }
+
+        // Format CPF
+        document.getElementById('customer-cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            if (value.length > 9) {
+                value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+            } else if (value.length > 6) {
+                value = value.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+            } else if (value.length > 3) {
+                value = value.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+            }
+            e.target.value = value;
+        });
+
+        // Format Phone
+        document.getElementById('customer-phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            if (value.length > 10) {
+                value = value.replace(/(\d{2})(\d{1})(\d{4})(\d{4})/, '($1) $2 $3-$4');
+            } else if (value.length > 6) {
+                value = value.replace(/(\d{2})(\d{4,5})(\d{0,4})/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+            }
+            e.target.value = value;
+        });
+
+        // Finalize
+        function finalizePlan() {
+            if (!selectedPlan) {
+                alert('Por favor, selecione um plano!');
+                return;
+            }
+
+            // Validate form
+            const name = document.getElementById('customer-name').value.trim();
+            const cpf = document.getElementById('customer-cpf').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const city = document.getElementById('customer-city').value.trim();
+            const complement = document.getElementById('customer-complement').value.trim();
+
+            if (!name || !cpf || !phone || !address || !city) {
+                alert('Por favor, preencha todos os campos obrigatórios!');
+                return;
+            }
+
+            if (cpf.length < 14) {
+                alert('Por favor, digite um CPF válido!');
+                return;
+            }
+
+            if (phone.length < 14) {
+                alert('Por favor, digite um telefone válido!');
+                return;
+            }
+
+            const total = parseFloat(document.getElementById('price-total').textContent.replace('R$ ', '').replace(',', '.'));
+            let appsText = selectedApps.length > 0 ? selectedApps.map(a => `• ${a.name}`).join('\n') : 'Nenhum app selecionado';
+            
+            const fullAddress = complement ? `${address}, ${complement} - ${city}` : `${address} - ${city}`;
+            
+            const msg = `Olá! Gostaria de contratar:\n\n👤 *DADOS DO CLIENTE*\nNome: ${name}\nCPF: ${cpf}\nTelefone: ${phone}\nEndereço: ${fullAddress}\n\n📡 *PLANO ESCOLHIDO*\n${selectedPlan.name} - ${selectedPlan.speed}MB\nR$ ${selectedPlan.price.toFixed(2)}/mês\n\n📱 *APLICATIVOS*\n${appsText}\n\n💵 *TOTAL MENSAL: R$ ${total.toFixed(2)}*`;
+            
+            window.open(`https://wa.me/5581998246777?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // ESC to close modal
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+    </script>
+
+</body>
+</html>

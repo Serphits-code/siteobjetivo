@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Assinante | Objetivo Fibra</title>
+  
+  <!-- Local TailwindCSS (Bypasses browser tracking prevention) -->
+  <script src="vendor/tailwind.min.js"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Local Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+
+  <!-- Local QRCode.js Library -->
+  <script src="vendor/qrcode.min.js"></script>
+
+  <!-- Local Chart.js Library -->
+  <script src="vendor/chart.min.js"></script>
+
+  <!-- Custom Portal Styles -->
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-['Inter']">
+
+  <!-- ==========================================================================
+       SCREEN 1: AUTHENTICATION (IDENTIFICAÇÃO POR CPF DIRETO NO ERP IXC)
+       ========================================================================== -->
+  <div id="auth-screen" class="min-h-screen flex flex-col justify-between bg-slate-900 relative overflow-hidden">
+    <!-- Background Glow Effects -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-orange-600/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-amber-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Auth Header -->
+    <header class="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between z-10">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="imagens/Objetivo-Logo.png" alt="Objetivo Fibra" class="h-10 w-auto">
+      </a>
+      <a href="index.html" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Voltar ao Site</span>
+      </a>
+    </header>
+
+    <!-- Auth Main Container -->
+    <main class="w-full max-w-md mx-auto px-4 py-8 z-10 my-auto">
+      <div class="bg-white/95 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/20">
+
+        <!-- Header Titles -->
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-brand text-white text-2xl shadow-brand-sm mb-4">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <h1 class="text-2xl font-black text-slate-900 tracking-tight">Portal do Assinante</h1>
+          <p class="text-xs text-slate-500 mt-1 font-medium">Informe seu CPF cadastrado no provedor para acessar faturas, Pix e sua conexão</p>
+        </div>
+
+        <!-- LOGIN EXCLUSIVO POR CPF -->
+        <form id="login-form" class="space-y-5">
+          <div id="login-error" class="hidden p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl text-center"></div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">CPF do Titular</label>
+            <div class="relative">
+              <i class="fa-solid fa-id-card absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+              <input type="text" id="login-cpf" maxlength="14" placeholder="000.000.000-00" autofocus required
+                class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-base font-semibold text-slate-900 focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 outline-none transition-all">
+            </div>
+            <span class="block text-[11px] text-slate-400 mt-1.5 font-medium">Digite os 11 números do seu CPF</span>
+          </div>
+
+          <button type="submit" id="login-btn"
+            class="w-full py-4 bg-gradient-brand text-white font-extrabold text-sm uppercase tracking-wider rounded-xl shadow-brand hover:shadow-glow hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center">
+            <span>Acessar Meu Portal</span>
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </form>
+
+      </div>
+
+      <!-- Security Notice Footer -->
+      <div class="text-center mt-6 text-xs text-slate-400 flex items-center justify-center gap-2">
+        <i class="fa-solid fa-lock text-orange-500"></i>
+        <span>Ambiente seguro conectado em tempo real ao ERP IXC Soft</span>
+      </div>
+    </main>
+
+    <footer class="w-full text-center py-4 text-xs text-slate-500 z-10">
+      © 2026 Objetivo Fibra • Central do Assinante integrada ao ERP IXC Soft
+    </footer>
+  </div>
+
+
+  <!-- ==========================================================================
+       SCREEN 2: SUBSCRIBER PORTAL APP (DASHBOARD & ALL TABS)
+       ========================================================================== -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+        
+        <!-- Logo & Brand -->
+        <div class="flex items-center gap-4">
+          <a href="index.html" class="flex items-center">
+            <img src="imagens/Objetivo-Logo.png" alt="Objetivo Fibra" class="h-8 md:h-9 w-auto">
+          </a>
+          <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-orange-100 text-orange-700">
+            Portal do Assinante
+          </span>
+        </div>
+
+        <!-- Center: Multi-Contract Switcher -->
+        <div id="contract-selector-container" class="hidden md:flex items-center"></div>
+
+        <!-- Right Side: Connection Status Pill & User Menu -->
+        <div class="flex items-center gap-3">
+          <!-- Connection Status Pill -->
+          <div id="header-conn-status"></div>
+
+          <!-- User Pill & Logout -->
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 pl-3 pr-1 py-1 rounded-full">
+            <div class="text-right hidden sm:block">
+              <span id="user-display-name" class="block text-xs font-bold text-slate-800 leading-tight">Assinante</span>
+              <span id="user-display-cpf" class="block text-[10px] text-slate-500 font-medium">***.***.***-**</span>
+            </div>
+            <button onclick="logout()" title="Sair do Portal" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-red-100 text-slate-600 hover:text-red-600 transition-colors flex items-center justify-center text-xs">
+              <i class="fa-solid fa-power-off"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- App Body Layout (Sidebar + Tab Content Area) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full flex flex-col md:flex-row gap-6">
+
+      <!-- Desktop Sidebar Navigation -->
+      <aside class="hidden md:block w-64 shrink-0">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm sticky top-24 space-y-1">
+          <div class="px-3 py-2 text-[10px] font-black uppercase text-slate-400 tracking-wider">Navegação Principal</div>
+
+          <button data-tab="dashboard" class="nav-tab-btn active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all text-left">
+            <i class="fa-solid fa-gauge-high text-base text-orange-600"></i>
+            <span>Visão Geral</span>
+          </button>
+
+          <button data-tab="billing" class="nav-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all text-left">
+            <i class="fa-brands fa-pix text-base text-orange-600"></i>
+            <span>Faturas & Pix</span>
+          </button>
+
+          <button data-tab="contracts" class="nav-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all text-left">
+            <i class="fa-solid fa-file-contract text-base text-orange-600"></i>
+            <span>Meus Planos</span>
+          </button>
+
+          <button data-tab="support" class="nav-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all text-left">
+            <i class="fa-solid fa-headset text-base text-orange-600"></i>
+            <span>Atendimento</span>
+          </button>
+
+          <button data-tab="usage" class="nav-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all text-left">
+            <i class="fa-solid fa-chart-line text-base text-orange-600"></i>
+            <span>Consumo & Diagnóstico</span>
+          </button>
+
+          <button data-tab="profile" class="nav-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all text-left">
+            <i class="fa-solid fa-user-gear text-base text-orange-600"></i>
+            <span>Minha Conta</span>
+          </button>
+
+          <!-- WhatsApp Support Button in Sidebar -->
+          <div class="pt-4 mt-4 border-t border-slate-100">
+            <a href="https://wa.me/5581998246777" target="_blank" class="w-full flex items-center gap-3 p-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-xl border border-emerald-200 text-xs font-bold transition-all">
+              <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
+              <div>
+                <span class="block text-[10px] text-emerald-600 uppercase font-semibold">Suporte WhatsApp</span>
+                <span>(81) 9 9824-6777</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Tabs Container -->
+      <main class="flex-1 min-w-0 pb-20 md:pb-6">
+
+        <!-- ==================================================================
+             TAB 1: DASHBOARD (VISÃO GERAL)
+             ================================================================== -->
+        <section id="tab-dashboard" class="tab-content space-y-6">
+
+          <!-- Highlight Invoice Banner -->
+          <div id="dash-highlight-invoice-card"></div>
+
+          <!-- Summary Metric Cards Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Open Invoices -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover-lift">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Faturas Abertas</span>
+                <div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-file-invoice"></i>
+                </div>
+              </div>
+              <div class="text-2xl font-black text-slate-900" id="dash-open-invoices">0</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">
+                Vencidas: <strong id="dash-overdue-invoices" class="text-red-600">0</strong>
+              </div>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover-lift">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total em Aberto</span>
+                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                </div>
+              </div>
+              <div class="text-2xl font-black text-slate-900" id="dash-total-amount">R$ 0,00</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">
+                Próximo: <strong id="dash-next-due" class="text-slate-800">--/--</strong>
+              </div>
+            </div>
+
+            <!-- Active Plan -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover-lift">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Plano Ativo</span>
+                <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+              </div>
+              <div class="text-xl font-black text-slate-900 truncate" id="dash-plan-speed">Fibra Óptica</div>
+              <div class="text-xs text-slate-500 font-medium mt-1 truncate" id="dash-plan-name">Carregando plano...</div>
+            </div>
+
+            <!-- Weekly Usage -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover-lift">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Consumo Semana</span>
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-arrow-down-up-across-line"></i>
+                </div>
+              </div>
+              <div class="text-2xl font-black text-slate-900" id="dash-weekly-download">0 GB</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">
+                Chamados Abertos: <strong id="dash-open-tickets" class="text-slate-800">0</strong>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Actions Grid -->
+          <div>
+            <h3 class="text-sm font-black uppercase text-slate-500 tracking-wider mb-3">Ações Rápidas</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <button onclick="switchTab('billing')" class="p-4 bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-300 rounded-2xl text-left transition-all hover-lift group">
+                <i class="fa-brands fa-pix text-2xl text-orange-600 mb-2 block group-hover:scale-110 transition-transform"></i>
+                <span class="block font-bold text-slate-800 text-sm">Pagar Fatura Pix</span>
+                <span class="block text-[11px] text-slate-500">QR Code e Copia e Cola</span>
+              </button>
+
+              <button onclick="requestTrustUnblock()" class="p-4 bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-300 rounded-2xl text-left transition-all hover-lift group">
+                <i class="fa-solid fa-unlock-keyhole text-2xl text-orange-600 mb-2 block group-hover:scale-110 transition-transform"></i>
+                <span class="block font-bold text-slate-800 text-sm">Auto-Desbloqueio</span>
+                <span class="block text-[11px] text-slate-500">Liberar por 48 horas</span>
+              </button>
+
+              <button onclick="openNewTicketModal()" class="p-4 bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-300 rounded-2xl text-left transition-all hover-lift group">
+                <i class="fa-solid fa-headset text-2xl text-orange-600 mb-2 block group-hover:scale-110 transition-transform"></i>
+                <span class="block font-bold text-slate-800 text-sm">Abrir Chamado</span>
+                <span class="block text-[11px] text-slate-500">Suporte e Atendimento</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Grid: Mini Consumption Preview + Plan Details -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Consumption Preview Card -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h4 class="font-black text-slate-900 text-base">Consumo dos Últimos 7 Dias</h4>
+                  <p class="text-xs text-slate-500">Download diário registrado pela sua conexão fibra</p>
+                </div>
+                <button onclick="switchTab('usage')" class="text-xs font-bold text-orange-600 hover:text-orange-700">
+                  Ver Detalhes <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+              <div id="dash-mini-chart"></div>
+            </div>
+
+            <!-- Active Connection Details Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <h4 class="font-black text-slate-900 text-base mb-1">Dados da Instalação</h4>
+                <p class="text-xs text-slate-500 mb-4">Endereço e parâmetros cadastrados no IXC</p>
+
+                <div class="space-y-3 text-xs">
+                  <div class="p-3 bg-slate-50 rounded-xl">
+                    <span class="text-slate-400 block font-medium">Endereço de Instalação</span>
+                    <span id="dash-plan-address" class="font-bold text-slate-800 mt-0.5 block">Carregando endereço...</span>
+                  </div>
+                  <div class="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
+                    <span class="text-slate-400 font-medium">Vencimento Recorrente</span>
+                    <span id="dash-plan-due" class="font-bold text-slate-800">Dia 10</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-slate-100">
+                <a href="apps.html" target="_blank" class="w-full flex items-center justify-center gap-2 py-2.5 bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-xs uppercase rounded-xl transition-all">
+                  <i class="fa-solid fa-tv text-orange-600"></i>
+                  <span>Acessar Objetivo Play</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==================================================================
+             TAB 2: BILLING & INVOICES (FATURAS E PIX)
+             ================================================================== -->
+        <section id="tab-billing" class="tab-content hidden space-y-6">
+          
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div>
+              <h2 class="text-xl font-black text-slate-900">Minhas Faturas & Pix</h2>
+              <p class="text-xs text-slate-500">Pague suas mensalidades instantaneamente via Pix com baixa automática</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <button data-filter="ALL" onclick="filterInvoices('ALL')" class="invoice-filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-orange-600 text-white shadow-brand-sm">
+                Todas
+              </button>
+              <button data-filter="PENDING" onclick="filterInvoices('PENDING')" class="invoice-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-gray-100 hover:bg-gray-200 text-gray-600">
+                Em Aberto
+              </button>
+              <button data-filter="OVERDUE" onclick="filterInvoices('OVERDUE')" class="invoice-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-gray-100 hover:bg-gray-200 text-gray-600">
+                Vencidas
+              </button>
+              <button data-filter="PAID" onclick="filterInvoices('PAID')" class="invoice-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-gray-100 hover:bg-gray-200 text-gray-600">
+                Pagas
+              </button>
+            </div>
+          </div>
+
+          <!-- Invoices List Container -->
+          <div id="invoices-list-container" class="space-y-3"></div>
+
+        </section>
+
+
+        <!-- ==================================================================
+             TAB 3: CONTRACTS & PLANS (MEUS PLANOS)
+             ================================================================== -->
+        <section id="tab-contracts" class="tab-content hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-xl font-black text-slate-900">Meus Planos & Contratos</h2>
+            <p class="text-xs text-slate-500">Detalhes dos contratos vigentes, velocidades contratadas e termos de adesão</p>
+          </div>
+
+          <!-- Contracts Grid -->
+          <div id="contracts-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+
+        <!-- ==================================================================
+             TAB 4: SUPPORT TICKETS (CENTRAL DE ATENDIMENTO)
+             ================================================================== -->
+        <section id="tab-support" class="tab-content hidden space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div>
+              <h2 class="text-xl font-black text-slate-900">Central de Atendimento</h2>
+              <p class="text-xs text-slate-500">Abra chamados para suporte técnico, financeiro ou solicitação de visitas</p>
+            </div>
+
+            <button onclick="openNewTicketModal()" class="px-5 py-2.5 bg-gradient-brand text-white font-bold text-xs uppercase rounded-xl hover:shadow-brand transition-all flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span>Novo Chamado</span>
+            </button>
+          </div>
+
+          <!-- Tickets List Container -->
+          <div id="tickets-list-container" class="space-y-3"></div>
+        </section>
+
+
+        <!-- ==================================================================
+             TAB 5: USAGE & DIAGNOSTICS (CONSUMO & DIAGNÓSTICO)
+             ================================================================== -->
+        <section id="tab-usage" class="tab-content hidden space-y-6">
+          
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-xl font-black text-slate-900">Consumo & Diagnóstico de Conexão</h2>
+            <p class="text-xs text-slate-500">Monitore seu tráfego de dados e verifique a saúde técnica da sua fibra óptica</p>
+          </div>
+
+          <!-- Diagnostics Parameters Cards Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Status da Fibra</span>
+              <span id="diag-status" class="font-extrabold text-green-600 text-sm">Conectado</span>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Velocidade Atual</span>
+              <span id="diag-speed" class="font-extrabold text-slate-800 text-sm">Fibra Ativa</span>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Sinal Óptico RX</span>
+              <span id="diag-signal" class="font-extrabold text-emerald-600 text-sm">-19.2 dBm (Excelente)</span>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Tempo Online</span>
+              <span id="diag-uptime" class="font-extrabold text-slate-800 text-sm">Ativo</span>
+            </div>
+          </div>
+
+          <!-- 7-Day Chart -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-black text-slate-900 text-base mb-1">Gráfico de Tráfego Semanal (Download vs Upload)</h3>
+            <p class="text-xs text-slate-500 mb-6">Volume diário de dados trafegados pela ONT</p>
+            <div class="h-72 w-full">
+              <canvas id="weekly-usage-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Technical Specs & Auto-Unblock -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-slate-900 text-base mb-4">Informações de Rede do Assinante</h4>
+              <div class="space-y-3 text-xs">
+                <div class="flex justify-between py-2 border-b border-slate-100">
+                  <span class="text-slate-400">Endereço IP atribuído</span>
+                  <span id="diag-ip" class="font-bold text-slate-800">Conectado via Radius</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-slate-100">
+                  <span class="text-slate-400">Franquia de Dados</span>
+                  <span id="diag-franquia" class="font-bold text-slate-800">Ilimitada (Sem Redução)</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-slate-100">
+                  <span class="text-slate-400">Tecnologia de Acesso</span>
+                  <span class="font-bold text-orange-600">GPON 100% Fibra Óptica</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust Unblock Card -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center text-lg mb-3 shadow-sm">
+                  <i class="fa-solid fa-unlock"></i>
+                </div>
+                <h4 class="font-extrabold text-slate-900 text-base">Desbloqueio em Confiança</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Sua internet foi reduzida por atraso? Você pode solicitar a liberação temporária por 48 horas enquanto realiza o pagamento da mensalidade via Pix.
+                </p>
+              </div>
+
+              <button onclick="requestTrustUnblock()" class="mt-4 w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs uppercase rounded-xl transition-all shadow-sm">
+                Solicitar Desbloqueio de 48h
+              </button>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==================================================================
+             TAB 6: PROFILE (MINHA CONTA)
+             ================================================================== -->
+        <section id="tab-profile" class="tab-content hidden space-y-6">
+          
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-xl font-black text-slate-900">Minha Conta</h2>
+            <p class="text-xs text-slate-500">Dados cadastrais vinculados ao seu CPF na Objetivo Fibra</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Personal Info Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-id-card text-orange-600"></i>
+                <span>Dados Cadastrais</span>
+              </h3>
+
+              <div class="space-y-3 text-xs">
+                <div class="p-3 bg-slate-50 rounded-xl">
+                  <span class="text-slate-400 block font-medium">Nome Completo / Razão Social</span>
+                  <span id="prof-name" class="font-bold text-slate-800 text-sm block">...</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl">
+                  <span class="text-slate-400 block font-medium">CPF</span>
+                  <span id="prof-cpf" class="font-bold text-slate-800 block">...</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl">
+                  <span class="text-slate-400 block font-medium">E-mail Cadastrado</span>
+                  <span id="prof-email" class="font-bold text-slate-800 block">...</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl">
+                  <span class="text-slate-400 block font-medium">Telefone / WhatsApp</span>
+                  <span id="prof-phone" class="font-bold text-slate-800 block">...</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl">
+                  <span class="text-slate-400 block font-medium">Endereço Principal</span>
+                  <span id="prof-address" class="font-bold text-slate-800 block">...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Support & Central Help Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                  <i class="fa-solid fa-headset text-orange-600"></i>
+                  <span>Canais de Atendimento Oficial</span>
+                </h3>
+
+                <p class="text-xs text-slate-500 mb-4">
+                  Dúvidas sobre faturas, alteração de endereço ou velocidade? Fale diretamente com nossa equipe.
+                </p>
+
+                <div class="space-y-3">
+                  <a href="https://wa.me/5581998246777" target="_blank" class="flex items-center gap-3 p-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-xl border border-emerald-200 text-xs font-bold transition-all">
+                    <i class="fa-brands fa-whatsapp text-2xl text-emerald-600"></i>
+                    <div>
+                      <span class="block text-[10px] text-emerald-600 uppercase font-semibold">WhatsApp Comercial & Suporte</span>
+                      <span>(81) 9 9824-6777</span>
+                    </div>
+                  </a>
+
+                  <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">
+                    <i class="fa-solid fa-clock text-xl text-orange-600"></i>
+                    <div>
+                      <span class="block text-[10px] text-slate-400 uppercase font-semibold">Horário de Atendimento</span>
+                      <span>Segunda a Sábado: 08h às 20h</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 mt-6 border-t border-slate-100">
+                <button onclick="logout()" class="w-full py-3 bg-red-50 hover:bg-red-100 text-red-700 font-extrabold text-xs uppercase rounded-xl transition-all flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                  <span>Sair da Minha Conta</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 mobile-nav-bar z-40 px-2 py-2 flex items-center justify-around">
+      <button data-tab="dashboard" class="nav-tab-btn active flex flex-col items-center gap-1 text-[10px] font-bold text-slate-500 p-1">
+        <i class="fa-solid fa-gauge-high text-lg"></i>
+        <span>Início</span>
+      </button>
+      <button data-tab="billing" class="nav-tab-btn flex flex-col items-center gap-1 text-[10px] font-bold text-slate-500 p-1">
+        <i class="fa-brands fa-pix text-lg"></i>
+        <span>Pix</span>
+      </button>
+      <button data-tab="contracts" class="nav-tab-btn flex flex-col items-center gap-1 text-[10px] font-bold text-slate-500 p-1">
+        <i class="fa-solid fa-file-contract text-lg"></i>
+        <span>Planos</span>
+      </button>
+      <button data-tab="support" class="nav-tab-btn flex flex-col items-center gap-1 text-[10px] font-bold text-slate-500 p-1">
+        <i class="fa-solid fa-headset text-lg"></i>
+        <span>Suporte</span>
+      </button>
+      <button data-tab="usage" class="nav-tab-btn flex flex-col items-center gap-1 text-[10px] font-bold text-slate-500 p-1">
+        <i class="fa-solid fa-chart-line text-lg"></i>
+        <span>Consumo</span>
+      </button>
+    </nav>
+
+  </div>
+
+
+  <!-- ==========================================================================
+       MODALS: PIX PAYMENT & TICKETS
+       ========================================================================== -->
+
+  <!-- 1. PIX PAYMENT MODAL -->
+  <div id="pix-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative animate-[toast-in_0.2s_ease-out]">
+      
+      <!-- Close Button -->
+      <button onclick="closePixModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- Loading State -->
+      <div id="pix-modal-loading" class="p-8 text-center">
+        <i class="fa-solid fa-spinner fa-spin text-3xl text-orange-500 mb-3"></i>
+        <p class="font-bold text-slate-700 text-sm">Gerando QR Code Pix dinâmico...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="pix-modal-error" class="hidden p-4 bg-red-50 text-red-600 text-xs font-bold rounded-xl text-center"></div>
+
+      <!-- Content -->
+      <div id="pix-modal-content" class="hidden text-center space-y-4">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 text-2xl mb-1">
+          <i class="fa-brands fa-pix"></i>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-black text-slate-900">Pague com Pix</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Aprovação imediata e baixa automática no sistema</p>
+        </div>
+
+        <!-- Amount & Due Badge -->
+        <div class="p-3 bg-slate-50 rounded-2xl flex items-center justify-around text-xs border border-slate-100">
+          <div>
+            <span class="text-slate-400 block font-medium">Valor</span>
+            <span id="pix-modal-amount" class="text-base font-black text-slate-900">R$ 0,00</span>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div>
+            <span class="text-slate-400 block font-medium">Vencimento</span>
+            <span id="pix-modal-due" class="text-sm font-bold text-slate-800">--/--/----</span>
+          </div>
+        </div>
+
+        <!-- Beneficiary Information -->
+        <div class="text-[11px] text-slate-500 bg-orange-50/50 p-2.5 rounded-xl border border-orange-100">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Beneficiário:</span>
+            <strong id="pix-modal-beneficiary" class="text-slate-800 font-bold">OBJETIVO INFORMATICA</strong>
+          </div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="text-slate-400">Cidade:</span>
+            <strong id="pix-modal-city" class="text-slate-800 font-bold">CACHOEIRINHA - PE</strong>
+          </div>
+        </div>
+
+        <!-- Dynamic QR Code Container -->
+        <div class="p-4 bg-white rounded-2xl border border-slate-200 inline-block shadow-sm">
+          <div id="pix-qrcode-container" class="flex justify-center min-w-[200px] min-h-[200px]"></div>
+          <span class="block text-[11px] font-bold text-slate-400 mt-2">Aponte a câmera do aplicativo do seu banco</span>
+        </div>
+
+        <!-- Pix Copia e Cola Input + Copy Button -->
+        <div class="space-y-2 text-left">
+          <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">Código Pix Copia e Cola</label>
+          <div class="flex gap-2">
+            <input type="text" id="pix-copia-cola-text" readonly
+              class="flex-1 px-3 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-mono text-slate-700 select-all outline-none">
+            <button onclick="copyPixCode()" class="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs uppercase rounded-xl transition-all shrink-0 flex items-center gap-1.5 shadow-sm">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Polling Indicator -->
+        <div class="pt-2 flex items-center justify-center gap-2 text-xs font-semibold text-slate-500">
+          <i class="fa-solid fa-spinner fa-spin text-orange-500"></i>
+          <span>Aguardando confirmação do Pix...</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 2. NEW TICKET MODAL -->
+  <div id="new-ticket-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative animate-[toast-in_0.2s_ease-out]">
+      
+      <button onclick="closeNewTicketModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <div class="mb-4">
+        <h3 class="text-xl font-black text-slate-900">Abrir Novo Atendimento</h3>
+        <p class="text-xs text-slate-500">Nossa equipe técnica e financeira responderá pelo portal e WhatsApp</p>
+      </div>
+
+      <form id="new-ticket-form" class="space-y-4 text-xs">
+        <div id="new-ticket-error" class="hidden p-3 bg-red-50 text-red-600 font-bold rounded-xl"></div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Contrato Relacionado</label>
+          <select id="new-ticket-contract" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium outline-none"></select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Departamento / Setor</label>
+          <select id="new-ticket-sector" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium outline-none">
+            <option value="Suporte Técnico">Suporte Técnico (Sem conexão / Lentidão / Wi-Fi)</option>
+            <option value="Financeiro">Financeiro (Faturas / Pix / Vencimento)</option>
+            <option value="Comercial">Comercial (Mudança de Plano / Endereço)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Assunto</label>
+          <input type="text" id="new-ticket-subject" placeholder="Ex: Dúvida sobre fatura ou solicitação técnica" required
+            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Descrição Detalhada</label>
+          <textarea id="new-ticket-desc" rows="4" placeholder="Descreva o que está acontecendo..." required
+            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none resize-none"></textarea>
+        </div>
+
+        <button type="submit" id="submit-ticket-btn" class="w-full py-3.5 bg-gradient-brand text-white font-extrabold text-xs uppercase rounded-xl shadow-brand hover:shadow-glow transition-all">
+          Abrir Chamado
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- 3. TICKET DETAILS / TIMELINE CHAT MODAL -->
+  <div id="ticket-details-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-100 relative animate-[toast-in_0.2s_ease-out] flex flex-col max-h-[85vh]">
+      
+      <button onclick="closeTicketDetailsModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <div class="mb-4 pr-8">
+        <div class="flex items-center gap-2 mb-1">
+          <span id="ticket-modal-protocol" class="text-xs font-bold text-slate-400">Protocolo: #...</span>
+          <span id="ticket-modal-sector" class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md">Suporte</span>
+        </div>
+        <h3 id="ticket-modal-subject" class="text-lg font-black text-slate-900 leading-tight">Assunto do Atendimento</h3>
+      </div>
+
+      <!-- Messages Timeline Box -->
+      <div id="ticket-chat-messages" class="flex-1 overflow-y-auto pr-2 mb-4 space-y-3 max-h-96 min-h-[200px] border-t border-b border-slate-100 py-3"></div>
+
+      <!-- Reply Box -->
+      <form id="ticket-reply-form" class="flex gap-2 pt-2">
+        <input type="hidden" id="current-ticket-id-hidden">
+        <input type="text" id="ticket-reply-input" placeholder="Digite uma resposta ou informação adicional..." required
+          class="flex-1 px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:bg-white focus:border-orange-500">
+        <button type="submit" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs uppercase rounded-xl transition-all shrink-0">
+          <i class="fa-solid fa-paper-plane mr-1"></i> Enviar
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Main JavaScript App Logic -->
+  <script src="portal.js"></script>
+</body>
+</html>
